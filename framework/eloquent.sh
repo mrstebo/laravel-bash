@@ -87,6 +87,21 @@ skip()  { local header; IFS= read -r header || return 0; printf '%s\n' "$header"
 first() { take 1; }
 count() { tail -n +2 | wc -l; }
 
+# only id title votes: keep some columns. (It can't be called select:
+# select is a Bash keyword, for building menus.)
+only() {
+  awk -F '\t' -v OFS='\t' -v want="$*" '
+    NR == 1 {
+      n = split(want, names, " ")
+      for (i = 1; i <= NF; i++) index_of[$i] = i
+      for (j = 1; j <= n; j++) {
+        if (!(names[j] in index_of)) { print "Unknown column [" names[j] "]." > "/dev/stderr"; exit 2 }
+        cols[j] = index_of[names[j]]
+      }
+    }
+    { line = $cols[1]; for (j = 2; j <= n; j++) line = line OFS $cols[j]; print line }'
+}
+
 # pluck title
 pluck() {
   local header idx

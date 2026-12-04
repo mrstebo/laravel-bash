@@ -40,3 +40,9 @@ load test_helper
   run bash -c 'seq 1 1000000 | head -n 3 > /dev/null; echo "${PIPESTATUS[0]}"'
   [[ $output == 141 ]]   # 128 + 13 (SIGPIPE)
 }
+
+@test "only keeps the columns you ask for, in that order" {
+  migrate_and_seed
+  run bash -c 'source "$BASE_PATH/bootstrap/app.sh"; Post::find 1 | only votes id'
+  [[ $output == $'votes\tid\n342\t1' ]]
+}

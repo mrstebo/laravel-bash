@@ -63,7 +63,7 @@ DB::grammar() {
 DB::wipe() {
   case $DB_CONNECTION in
     sqlite) rm -f "$(DB::sqlite_path)" ;;
-    pgsql)  DB::statement "DROP SCHEMA public CASCADE; CREATE SCHEMA public;" > /dev/null ;;
+    pgsql)  DB::statement "SET client_min_messages TO WARNING; DROP SCHEMA public CASCADE; CREATE SCHEMA public;" > /dev/null ;;
   esac
 }
 
