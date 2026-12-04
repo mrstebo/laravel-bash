@@ -14,3 +14,13 @@ route GET  /broadcasting/{channel} broadcast::stream
 welcome() {
   view welcome
 }
+
+# A route that always fails, to show the exception handler (trap ERR) and its stack trace (caller).
+route GET  /whoops                 whoops
+
+whoops() {
+  local posts
+  posts=$(Post::all)
+  grep --quiet 'Laravel Perl' <<< "$posts"   # it's a draft, so this matches...
+  sqlite3 /nonexistent/database.sqlite 'SELECT 1'   # ...but this fails
+}
