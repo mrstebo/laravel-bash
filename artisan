@@ -1,0 +1,120 @@
+#!/usr/bin/env bash
+# Artisan. In Laravel PHP it's a command line interface to the framework.
+# In Laravel Bash, the whole framework was a command line interface all along.
+
+# shellcheck source=bootstrap/app.sh
+source "$(dirname "$0")/bootstrap/app.sh"
+
+artisan::info()  { printf '\n   \e[30;46m INFO \e[0m %s\n\n' "$*"; }
+artisan::error() { printf '\n   \e[37;41m ERROR \e[0m %s\n\n' "$*" >&2; }
+
+# "  Label ........................ value"
+artisan::line() {
+  local dots
+  printf -v dots '%*s' $(( 50 - ${#1} - ${#2} )) ''
+  printf '  %s \e[90m%s\e[0m %s\n' "$1" "${dots// /.}" "$2"
+}
+
+artisan::serve() {
+  local port=${PORT:-8000}
+  artisan::info "Server running on [http://0.0.0.0:$port]."
+  printf '  \e[90mPress Ctrl+C to stop the server\e[0m\n\n'
+  exec socat "TCP-LISTEN:$port,reuseaddr,fork" "EXEC:$BASE_PATH/bootstrap/handle"
+}
+
+artisan::about() {
+  printf '\n  \e[32mEnvironment\e[0m\n'
+  artisan::line "Application Name" "$APP_NAME"
+  artisan::line "Laravel Bash Version" "0.1.0-beta"
+  artisan::line "Bash Version" "${BASH_VERSION%%(*}"
+  artisan::line "Environment" "$APP_ENV"
+  artisan::line "Debug Mode" "$( [[ $APP_DEBUG == true ]] && echo ENABLED || echo OFF )"
+  artisan::line "Lines of PHP" "0"
+  printf '\n  \e[32mDrivers\e[0m\n'
+  artisan::line "Database" "$DB_CONNECTION"
+  artisan::line "Queue" "filesystem (mv)"
+  artisan::line "Events" "signals (kill -USR1)"
+  artisan::line "Broadcasting" "sse (tail -F)"
+  artisan::line "Server" "socat (fork)"
+  echo
+}
+
+artisan::inspire() {
+  local -a quotes=(
+    "Write programs that do one thing and do it well. — Doug McIlroy"
+    "Those who don't understand Unix are condemned to reinvent it, poorly. — Henry Spencer"
+    "Simplicity is the ultimate sophistication. Quote your variables."
+    "The best code is the code that's already installed on the server."
+    "Everything is a file. Even you."
+    "Exit 0 means everything is fine. Believe it."
+  )
+  printf '\n  “ %s ”\n\n' "${quotes[RANDOM % ${#quotes[@]}]}"
+}
+
+artisan::tinker() {
+  if [[ ${1:-} == --execute=* ]]; then
+    set +e
+    eval "${1#--execute=}"
+    return
+  fi
+  # An interactive Bash with the framework loaded. set -e is switched off,
+  # because in a REPL a typo shouldn't end the session.
+  exec bash --rcfile <(printf '%s\n' \
+    "BASE_PATH=$(printf %q "$BASE_PATH")" \
+    'source "$BASE_PATH/bootstrap/app.sh"' \
+    'set +eu; trap - ERR' \
+    'PS1="\[\e[35m\]>\[\e[0m\] "' \
+    'echo "Laravel Bash Tinker. Bash ${BASH_VERSION%%(*}. Try: Post::all | take 3 | table"')
+}
+
+artisan::list() {
+  cat <<'TXT'
+
+  Laravel Bash 0.1.0-beta
+
+  Usage: ./artisan <command> [options]
+
+  about                Display basic information about your application
+  inspire              Display an inspiring quote
+  serve                Serve the application with socat
+  tinker               Interact with your application
+  test                 Run shellcheck and the bats test suite
+  route:list           List all registered routes
+  migrate              Run the database migrations (--seed to seed)
+  migrate:fresh        Drop all tables and re-run all migrations (--seed to seed)
+  db:seed              Seed the database
+  queue:work           Start processing jobs (--workers=N)
+  queue:failed         List all of the failed queue jobs
+  queue:retry          Retry all failed queue jobs
+  horizon              Show the queue workers and job counts
+  event:listen         Listen for events (signals)
+  schedule:run         Run the scheduled commands that are due
+  schedule:work        Run the scheduler every minute, without cron
+  schedule:list        List all scheduled tasks
+  make:controller      Create a new controller
+  make:model           Create a new model
+  make:job             Create a new job
+
+TXT
+}
+
+command=${1:-list}
+shift || true
+
+case $command in
+  list|help)        artisan::list ;;
+  about)            artisan::about ;;
+  inspire)          artisan::inspire ;;
+  serve)            artisan::serve "$@" ;;
+  tinker)           artisan::tinker "$@" ;;
+  route:list)       echo; router::list; echo ;;
+  *)
+    fn="artisan::${command//:/_}"
+    if declare -F "$fn" > /dev/null; then
+      "$fn" "$@"
+    else
+      artisan::error "Command \"$command\" is not defined."
+      exit 1
+    fi
+    ;;
+esac

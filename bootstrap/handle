@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# One request, one process. socat runs this for every connection.
+# shellcheck source=bootstrap/app.sh
+source "$(dirname "$0")/app.sh"
+http::handle
