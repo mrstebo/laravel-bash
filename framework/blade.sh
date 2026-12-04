@@ -39,13 +39,15 @@ view() {
 }
 
 # {{ $value }}: escape HTML with parameter expansion. No sed, so no fork.
+# The replacements are quoted because, since Bash 5.2, an unquoted & in a replacement
+# means "the text that matched" (shopt patsub_replacement), just like in sed.
 e() {
   local s=${1-}
-  s=${s//&/&amp;}
-  s=${s//</&lt;}
-  s=${s//>/&gt;}
-  s=${s//\"/&quot;}
-  s=${s//\'/&#39;}
+  s=${s//&/"&amp;"}
+  s=${s//</"&lt;"}
+  s=${s//>/"&gt;"}
+  s=${s//\"/"&quot;"}
+  s=${s//\'/"&#39;"}
   printf '%s' "$s"
 }
 
