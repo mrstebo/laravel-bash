@@ -1,4 +1,5 @@
-# shellcheck shell=bash
+# shellcheck shell=bash disable=SC2004
+# (SC2004 is off: ${rule#min:} inside (( )) needs its $ to strip the prefix.)
 # Validation, with Bash builtins only: ${#value} for lengths and [[ =~ ]] for patterns.
 # grep -E would do the same job, but it's a separate program, and forking is the expensive part.
 #

@@ -1,4 +1,5 @@
-# shellcheck shell=bash
+# shellcheck shell=bash disable=SC1083
+# (SC1083: {post} is literal. Brace expansion only happens with a comma or a range, like {a,b} or {1..3}.)
 # Web routes. Bash allows :: in function names, so controllers keep their Laravel names.
 
 route GET  /                       welcome

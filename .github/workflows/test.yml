@@ -1,0 +1,35 @@
+name: ./artisan test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start Sail
+        run: |
+          cp .env.example .env
+          ./sail up -d --build --wait
+
+      - name: shellcheck and bats
+        run: ./sail test
+
+      - name: Migrate and query on SQLite
+        run: |
+          ./sail artisan migrate:fresh --seed
+          ./sail artisan tinker --execute='Post::all | where status = published | orderBy votes desc | take 3 | table'
+
+      - name: Migrate and query on Postgres
+        env:
+          DB_CONNECTION: pgsql
+        run: |
+          ./sail artisan migrate:fresh --seed
+          ./sail artisan tinker --execute='Post::all | where status = published | orderBy votes desc | take 3 | table'
+
+      - name: Serve a page
+        run: curl --fail --silent --show-error http://localhost:8000/posts | grep 'Queues with mv'

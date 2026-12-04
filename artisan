@@ -59,6 +59,7 @@ artisan::tinker() {
   fi
   # An interactive Bash with the framework loaded. set -e is switched off,
   # because in a REPL a typo shouldn't end the session.
+  # shellcheck disable=SC2016 # these lines are run by the new shell, not expanded here
   exec bash --rcfile <(printf '%s\n' \
     "BASE_PATH=$(printf %q "$BASE_PATH")" \
     'source "$BASE_PATH/bootstrap/app.sh"' \

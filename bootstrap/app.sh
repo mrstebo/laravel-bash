@@ -20,4 +20,12 @@ for __file in framework/*.sh app/**/*.sh database/seeders/*.sh routes/web.sh rou
   # shellcheck disable=SC1090
   source "$__file"
 done
+
+# Jobs used by the test suite, which run in their own ./artisan processes.
+if [[ $APP_ENV == testing ]]; then
+  for __file in tests/fixtures/*.sh; do
+    # shellcheck disable=SC1090
+    source "$__file"
+  done
+fi
 unset __file

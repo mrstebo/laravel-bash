@@ -75,6 +75,7 @@ record() {
   fields __vals "$__line"
   __record=()
   for __i in "${!__cols[@]}"; do
+    # shellcheck disable=SC2004 # an associative array key, not arithmetic
     __record[${__cols[__i]}]=${__vals[__i]-}
   done
 }
@@ -96,6 +97,7 @@ next_row() {
   fields __vals "$__line"
   __row=()
   for __i in "${!__NEXT_ROW_COLS[@]}"; do
+    # shellcheck disable=SC2004 # an associative array key, not arithmetic
     __row[${__NEXT_ROW_COLS[__i]}]=${__vals[__i]-}
   done
 }

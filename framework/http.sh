@@ -3,7 +3,9 @@
 # We read the request from stdin, run the route with stdout pointed at a temporary file,
 # and send the response when the process exits.
 
+# shellcheck disable=SC2034 # used by the router, views and validation
 declare -gA REQUEST=() REQUEST_HEADERS=() RESPONSE_HEADERS=() ERRORS=()
+# shellcheck disable=SC2034
 declare -g REQUEST_METHOD='' REQUEST_TARGET='' REQUEST_PATH='' REQUEST_QUERY='' REQUEST_BODY=''
 declare -g RESPONSE_STATUS=200 RESPONSE_STREAMED=0 BODY_FILE='' REQUEST_STARTED=''
 
