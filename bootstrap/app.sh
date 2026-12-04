@@ -16,7 +16,7 @@ cd "$BASE_PATH"
 source framework/env.sh
 env::load .env
 
-for __file in framework/*.sh app/**/*.sh routes/web.sh routes/console.sh; do
+for __file in framework/*.sh app/**/*.sh database/seeders/*.sh routes/web.sh routes/console.sh; do
   # shellcheck disable=SC1090
   source "$__file"
 done

@@ -11,7 +11,7 @@ artisan::error() { printf '\n   \e[37;41m ERROR \e[0m %s\n\n' "$*" >&2; }
 # "  Label ........................ value"
 artisan::line() {
   local dots
-  printf -v dots '%*s' $(( 50 - ${#1} - ${#2} )) ''
+  printf -v dots '%*s' $(( 64 - ${#1} - ${#2} )) ''
   printf '  %s \e[90m%s\e[0m %s\n' "$1" "${dots// /.}" "$2"
 }
 
