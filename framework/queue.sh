@@ -8,13 +8,14 @@
 # A rename within one filesystem is a single rename(2) system call: it happens completely or
 # not at all. When several workers try to mv the same job into processing/, exactly one wins.
 
-QUEUE_PATH=storage/queue
+export QUEUE_PATH=${QUEUE_PATH:-storage/queue}
 
 # dispatch ProcessPodcast 42
 dispatch() {
   local job=$1 tmp id
   shift
-  printf -v id '%(%Y%m%d%H%M%S)T-%s-%05d' -1 "$BASHPID" "$RANDOM"
+  # Microseconds since the epoch first, so the folder sorts oldest first (first in, first out).
+  printf -v id '%s-%s-%05d' "${EPOCHREALTIME/./}" "$BASHPID" "$RANDOM"
   # Write somewhere else first, then mv it in, so a worker never sees a half-written job.
   tmp=$(mktemp "$QUEUE_PATH/.dispatch.XXXXXX")
   printf '%q' "$job" > "$tmp"
@@ -44,7 +45,11 @@ queue::run() {
     queue::status_line "$worker" "$job" "${ms}ms DONE" 32
   else
     mv "$file" "$QUEUE_PATH/failed/${name%.job}.exit-$code.job"
-    (( code == 124 )) && Log::error "Job [$job] timed out" || Log::error "Job [$job] failed with exit code $code"
+    if (( code == 124 )); then
+      Log::error "Job [$job] timed out"   # timeout exits with 124
+    else
+      Log::error "Job [$job] failed with exit code $code"
+    fi
     queue::status_line "$worker" "$job" "${ms}ms FAIL" 31
   fi
 }
