@@ -1,0 +1,11 @@
+.env
+.DS_Store
+database/*.sqlite
+storage/logs/*
+storage/events/*
+storage/broadcasts/*
+storage/framework/*
+storage/queue/pending/*
+storage/queue/processing/*
+storage/queue/failed/*
+!storage/**/.gitkeep
