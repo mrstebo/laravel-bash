@@ -14,8 +14,9 @@ setup() {
 
   # shellcheck source=bootstrap/app.sh
   source "$BASE_PATH/bootstrap/app.sh"
-  set +eu   # bats manages failures itself
-  trap - ERR
+  # bootstrap/app.sh switched on set -u. bats needs set -e and its own ERR trap to notice a failing
+  # assertion, so leave those alone.
+  set +u
 }
 
 migrate_and_seed() {

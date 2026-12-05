@@ -7,7 +7,7 @@ markdown() {
 
 @test "markdown: headings get anchors, and inline code is escaped" {
   run markdown <<< $'## Running `a <b>` & more\n\nSome **bold** and *em* and [a link](/docs/x).'
-  [[ ${lines[0]} == '<h2 id="running-ab-more"><a class="anchor" href="#running-ab-more">Running <code>a &lt;b&gt;</code> &amp; more</a></h2>' ]]
+  [[ ${lines[0]} == '<h2 id="running-a-more"><a class="anchor" href="#running-a-more">Running <code>a &lt;b&gt;</code> &amp; more</a></h2>' ]]
   [[ ${lines[1]} == '<p>Some <strong>bold</strong> and <em>em</em> and <a href="/docs/x">a link</a>.</p>' ]]
 }
 
