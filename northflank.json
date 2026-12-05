@@ -31,6 +31,70 @@
             },
             "steps": [
               {
+                "kind": "Addon",
+                "ref": "database",
+                "spec": {
+                  "name": "database",
+                  "description": "Postgres for Laravel Bash, driven by psql",
+                  "type": "postgresql",
+                  "version": "17",
+                  "billing": {
+                    "deploymentPlan": "nf-compute-20",
+                    "storageClass": "ssd",
+                    "storage": 6144,
+                    "replicas": 1
+                  },
+                  "tlsEnabled": true,
+                  "externalAccessEnabled": false
+                }
+              },
+              {
+                "kind": "SecretGroup",
+                "spec": {
+                  "name": "database",
+                  "description": "The addon's connection details, as Laravel's DB_ variables",
+                  "secretType": "environment",
+                  "priority": 10,
+                  "addonDependencies": [
+                    {
+                      "addonId": "${refs.database.id}",
+                      "keys": [
+                        {
+                          "keyName": "HOST",
+                          "aliases": [
+                            "DB_HOST"
+                          ]
+                        },
+                        {
+                          "keyName": "PORT",
+                          "aliases": [
+                            "DB_PORT"
+                          ]
+                        },
+                        {
+                          "keyName": "DATABASE",
+                          "aliases": [
+                            "DB_DATABASE"
+                          ]
+                        },
+                        {
+                          "keyName": "USERNAME",
+                          "aliases": [
+                            "DB_USERNAME"
+                          ]
+                        },
+                        {
+                          "keyName": "PASSWORD",
+                          "aliases": [
+                            "DB_PASSWORD"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
                 "kind": "CombinedService",
                 "ref": "web",
                 "spec": {
@@ -41,9 +105,6 @@
                   },
                   "deployment": {
                     "instances": 1,
-                    "strategy": {
-                      "type": "recreate"
-                    },
                     "docker": {
                       "configType": "default"
                     }
@@ -71,14 +132,18 @@
                         "credentials": [],
                         "policies": [],
                         "sso": {}
-                      }
+                      },
+                      "domains": [
+                        "laravel-bash.mrstebo.co.uk"
+                      ]
                     }
                   ],
                   "runtimeEnvironment": {
                     "APP_ENV": "production",
                     "APP_DEBUG": "false",
                     "APP_DEMO": "true",
-                    "DB_SQLITE_PATH": "storage/database.sqlite",
+                    "DB_CONNECTION": "pgsql",
+                    "PGSSLMODE": "require",
                     "TRUSTED_PROXY_HEADER": "X-Envoy-External-Address",
                     "MAX_CHILDREN": "32"
                   },
@@ -120,30 +185,6 @@
                     "ciIgnoreFlagsEnabled": false
                   },
                   "buildArguments": {}
-                },
-                "updateMode": "put"
-              },
-              {
-                "kind": "Volume",
-                "spec": {
-                  "name": "storage",
-                  "mounts": [
-                    {
-                      "containerMountPath": "/var/www/html/storage",
-                      "volumeMountPath": ""
-                    }
-                  ],
-                  "spec": {
-                    "accessMode": "ReadWriteOnce",
-                    "storageSize": 1024,
-                    "storageClassName": "ssd"
-                  },
-                  "attachedObjects": [
-                    {
-                      "id": "${refs.web.id}",
-                      "type": "service"
-                    }
-                  ]
                 },
                 "updateMode": "put"
               }
