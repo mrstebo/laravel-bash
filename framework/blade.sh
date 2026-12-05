@@ -2,6 +2,7 @@
 # Blade. Views are Bash files that print HTML with heredocs, so they are already "compiled".
 #
 #   view posts.show post="$post" title="Hello"
+#   LAYOUT=site view welcome            # wrap it in layouts/site.blade.sh instead of app
 #
 # Each key=value becomes a variable in the view. A value holding exactly one row of query results
 # (a header line and one data line) becomes an associative array, so the view can use ${post[title]}.
@@ -33,8 +34,8 @@ view() {
   if [[ $__view == layouts.* || $__view == partials.* || ${LAYOUT:-app} == none ]]; then
     printf '%s\n' "$slot"
   else
-    # shellcheck disable=SC1091
-    source resources/views/layouts/app.blade.sh
+    # shellcheck disable=SC1090
+    source "resources/views/layouts/${LAYOUT:-app}.blade.sh"
   fi
 }
 
