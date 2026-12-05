@@ -10,6 +10,11 @@ route POST /posts                  PostController::store
 route GET  /posts/{post}           PostController::show
 route GET  /orders                 OrderController::index
 route POST /orders/{order}/ship    OrderController::ship
+route GET  /queues                 QueueController::index
+route POST /queues/{job}           QueueController::store
+route GET  /artisan                ArtisanController::index
+route POST /artisan/{command}      ArtisanController::store
+route GET  /pulse                  PulseController::index
 route GET  /broadcasting/{channel} broadcast::stream
 
 welcome() {

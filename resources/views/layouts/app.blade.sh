@@ -33,6 +33,19 @@ cat <<HTML
     .error { color: var(--red); margin: .25rem 0 0; font-size: .9rem; }
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
     .stat { font-size: 2rem; color: var(--cyan); }
+    .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .actions form { margin: 0; } .actions button { margin: 0; }
+    button.ghost { color: var(--cyan); background: transparent; border: 1px solid var(--cyan); }
+    .stats.four { grid-template-columns: repeat(4, 1fr); }
+    .tip { border-left: 3px solid var(--pink); padding: .25rem 1rem; color: var(--muted); }
+    .live td, .live th { font: 14px/1.5 ui-monospace, Menlo, monospace; }
+    .live tr.fresh td { animation: fresh 1.2s ease-out; }
+    @keyframes fresh { from { background: rgb(0 255 255 / .18); } to { background: transparent; } }
+    .s-queued { color: var(--muted); } .s-running { color: #ffd319; } .s-done { color: var(--green); } .s-failed { color: var(--red); }
+    .chan { display: inline-block; min-width: 6.5em; }
+    .c-requests { color: var(--cyan); } .c-queue { color: #ffd319; } .c-events { color: var(--pink); } .c-artisan { color: var(--green); } .c-orders { color: #ff8c42; }
+    pre.terminal { min-height: 12rem; max-height: 32rem; white-space: pre-wrap; }
+    pre.terminal .cmd { color: var(--pink); } pre.terminal .meta { color: var(--muted); }
     footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 2rem; }
   </style>
 </head>
@@ -41,9 +54,12 @@ cat <<HTML
     <a class="logo" href="/">\$ laravel-bash_</a>
     <nav>
       <a href="/posts">Posts</a>
-      <a href="/posts/create">New post</a>
       <a href="/dashboard">Dashboard</a>
       <a href="/orders">Orders</a>
+      <a href="/queues">Queues</a>
+      <a href="/artisan">Artisan</a>
+      <a href="/pulse">Pulse</a>
+      <a href="/docs">Docs</a>
     </nav>
   </header>
   <main>
