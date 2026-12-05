@@ -15,6 +15,9 @@ route POST /queues/{job}           QueueController::store
 route GET  /artisan                ArtisanController::index
 route POST /artisan/{command}      ArtisanController::store
 route GET  /pulse                  PulseController::index
+route GET  /docs                   DocsController::index
+route GET  /docs/search            DocsController::search
+route GET  /docs/{page}            DocsController::show
 route GET  /broadcasting/{channel} broadcast::stream
 
 welcome() {
