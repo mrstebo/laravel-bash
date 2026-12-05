@@ -15,7 +15,7 @@ Laravel Bash is in **Alpha**. Everything in these docs works, and anything in th
 
 | Version | Bash | Released | Bug Fixes Until |
 |---|---|---|---|
-| Alpha | 5.1 or later | 21 December 2026 | Whenever someone opens an issue |
+| Alpha | 5.1 or later | 6 December 2026 | Whenever someone opens an issue |
 
 Bash 5.1 is the minimum because Laravel Bash uses `wait -n -p`, which arrived in 5.1. macOS ships Bash 3.2 from 2007, so on a Mac you'll want [Sail](/docs/sail).
 
