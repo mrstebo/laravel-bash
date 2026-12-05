@@ -33,3 +33,6 @@ jobs:
 
       - name: Serve a page
         run: curl --fail --silent --show-error http://localhost:8000/posts | grep 'Queues with mv'
+
+      - name: Serve the docs
+        run: curl --fail --silent --show-error http://localhost:8000/docs/queues | grep 'Digging Deeper'
