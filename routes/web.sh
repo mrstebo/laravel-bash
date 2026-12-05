@@ -39,3 +39,11 @@ whoops() {
   sqlite3 /nonexistent/database.sqlite 'SELECT 1'   # ...but this fails
 }
 
+# A health check, like Laravel's /up, for whatever runs the app to poll. 200 when the database answers.
+route GET  /up                     up
+
+up() {
+  header Content-Type "text/plain; charset=utf-8"
+  DB::statement 'SELECT 1' > /dev/null
+  echo "Application up"
+}
