@@ -11,7 +11,7 @@ declare -g RESPONSE_STATUS=200 RESPONSE_STREAMED=0 BODY_FILE='' REQUEST_STARTED=
 
 declare -gA HTTP_REASONS=(
   [200]=OK [201]=Created [204]="No Content" [302]=Found [404]="Not Found" [405]="Method Not Allowed"
-  [422]="Unprocessable Content" [500]="Internal Server Error" [503]="Service Unavailable"
+  [422]="Unprocessable Content" [429]="Too Many Requests" [500]="Internal Server Error" [503]="Service Unavailable"
 )
 
 http::read_request() {

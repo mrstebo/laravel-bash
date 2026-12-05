@@ -7,14 +7,14 @@ route GET  /examples               examples
 route GET  /dashboard              DashboardController::index
 route GET  /posts                  PostController::index
 route GET  /posts/create           PostController::create
-route POST /posts                  PostController::store
+route POST /posts                  PostController::store     throttle:10,1
 route GET  /posts/{post}           PostController::show
 route GET  /orders                 OrderController::index
-route POST /orders/{order}/ship    OrderController::ship
+route POST /orders/{order}/ship    OrderController::ship     throttle:20,1
 route GET  /queues                 QueueController::index
-route POST /queues/{job}           QueueController::store
+route POST /queues/{job}           QueueController::store    throttle:10,1
 route GET  /artisan                ArtisanController::index
-route POST /artisan/{command}      ArtisanController::store
+route POST /artisan/{command}      ArtisanController::store  throttle:10,1
 route GET  /pulse                  PulseController::index
 route GET  /docs                   DocsController::index
 route GET  /docs/search            DocsController::search
@@ -38,3 +38,4 @@ whoops() {
   grep --quiet 'Laravel Perl' <<< "$posts"   # it's a draft, so this matches...
   sqlite3 /nonexistent/database.sqlite 'SELECT 1'   # ...but this fails
 }
+

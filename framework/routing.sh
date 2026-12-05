@@ -1,7 +1,10 @@
 # shellcheck shell=bash
-# Routing. A route is a method, a pattern and a function. {params} become regex capture groups.
+# Routing. A route is a method, a pattern, a function and, optionally, middleware.
+# {params} become regex capture groups.
+#
+#   route POST /posts PostController::store throttle:20,1
 
-declare -ga ROUTE_METHODS=() ROUTE_URIS=() ROUTE_REGEXES=() ROUTE_ACTIONS=()
+declare -ga ROUTE_METHODS=() ROUTE_URIS=() ROUTE_REGEXES=() ROUTE_ACTIONS=() ROUTE_MIDDLEWARE=()
 
 route() {
   local method=$1 uri=$2 action=$3 regex
@@ -13,6 +16,7 @@ route() {
   ROUTE_URIS+=("$uri")
   ROUTE_REGEXES+=("^${regex}$")
   ROUTE_ACTIONS+=("$action")
+  ROUTE_MIDDLEWARE+=("${*:4}")
 }
 
 router::dispatch() {
@@ -21,7 +25,10 @@ router::dispatch() {
     if [[ $REQUEST_PATH =~ ${ROUTE_REGEXES[i]} ]]; then
       path_matched=1
       [[ ${ROUTE_METHODS[i]} == "$REQUEST_METHOD" ]] || continue
-      "${ROUTE_ACTIONS[i]}" "${BASH_REMATCH[@]:1}"
+      local -a params=("${BASH_REMATCH[@]:1}") middleware
+      read -r -a middleware <<< "${ROUTE_MIDDLEWARE[i]}"
+      middleware::run "${middleware[@]}"
+      "${ROUTE_ACTIONS[i]}" "${params[@]}"
       return
     fi
   done
@@ -34,7 +41,9 @@ router::list() {
   for i in "${!ROUTE_URIS[@]}"; do
     uri=${ROUTE_URIS[i]}
     printf -v dots '%*s' $(( 44 - ${#uri} )) ''
-    printf '  \e[33m%-6s\e[0m %s %s %s\n' "${ROUTE_METHODS[i]}" "$uri" "${dots// /.}" "${ROUTE_ACTIONS[i]}"
+    printf '  \e[33m%-6s\e[0m %s %s %s' "${ROUTE_METHODS[i]}" "$uri" "${dots// /.}" "${ROUTE_ACTIONS[i]}"
+    [[ -n ${ROUTE_MIDDLEWARE[i]} ]] && printf ' \e[90m%s\e[0m' "${ROUTE_MIDDLEWARE[i]}"
+    printf '\n'
   done
   printf '\n  Showing [%d] routes\n' "${#ROUTE_URIS[@]}"
 }

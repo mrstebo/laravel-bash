@@ -8,7 +8,7 @@ setup() {
   export DB_SQLITE_PATH="$BATS_TEST_TMPDIR/database.sqlite"
   export QUEUE_PATH="$BATS_TEST_TMPDIR/queue"
   export BROADCAST_LOG="$BATS_TEST_TMPDIR/broadcasts.log" EVENT_LOG="$BATS_TEST_TMPDIR/events.log"
-  export LOG_PATH="$BATS_TEST_TMPDIR/laravel.log"
+  export LOG_PATH="$BATS_TEST_TMPDIR/laravel.log" THROTTLE_PATH="$BATS_TEST_TMPDIR/throttle"
   export APP_DEBUG=true APP_ENV=testing
   mkdir -p "$QUEUE_PATH"/{pending,processing,failed}
 
