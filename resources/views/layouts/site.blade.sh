@@ -9,6 +9,7 @@ cat <<HTML
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>$(e "${title:-Laravel Bash}")</title>
+$(seo::head)
   <style>
     :root {
       color-scheme: dark;
@@ -124,6 +125,8 @@ ${slot}
           <ul>
             <li><a href="https://github.com/mrstebo/laravel-bash" target="_blank" rel="noopener">GitHub</a></li>
             <li><a href="https://laravel.com" target="_blank" rel="noopener">Laravel</a></li>
+            <li><a href="/llms.txt">llms.txt</a></li>
+            <li><a href="/llms-full.txt">llms-full.txt</a></li>
           </ul>
         </div>
       </div>

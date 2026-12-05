@@ -41,13 +41,17 @@ docs::pager() {
   printf '</nav>\n'
 }
 
+seo_title="$title - Laravel Bash"
+
 cat <<HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>$(e "$title") - Laravel Bash</title>
+  <title>$(e "$seo_title")</title>
+$(seo::head)
+$( [[ -n ${page-} ]] && printf '  <link rel="alternate" type="text/markdown" href="/docs/%s.md">\n' "$page" )
   <style>
     :root {
       color-scheme: dark;
@@ -220,7 +224,7 @@ cat <<'HTML'
     </aside>
   </div>
 
-  <footer>Laravel Bash is not affiliated with or endorsed by Laravel. Every page here was rendered by awk, in a process socat started for this request.</footer>
+  <footer>Laravel Bash is not affiliated with or endorsed by Laravel. Every page here was rendered by awk, in a process socat started for this request. <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></footer>
 
   <script>
     // Press / to search, as on laravel.com.

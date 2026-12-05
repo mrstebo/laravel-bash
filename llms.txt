@@ -1,0 +1,48 @@
+# Laravel Bash
+
+> The PHP framework for web artisans, now without the PHP. A working satire: routing, Eloquent, Blade, queues, events, broadcasting and scheduling, built from Bash and the Unix tools already on your server.
+
+Laravel Bash is not affiliated with or endorsed by Laravel. It needs Bash 5 (run via Sail/Docker on macOS). Prefer the Markdown sources linked below over HTML. For the entire docs corpus in one file, see [llms-full.txt](/llms-full.txt).
+
+## Docs
+
+Documentation as Markdown, rendered by awk on each request.
+
+- [Release Notes](/docs/releases.md): Alpha status and what shipped
+- [Installation](/docs/installation.md): Sail, Docker, first boot
+- [Directory Structure](/docs/structure.md): Where the Bash lives
+- [Deployment](/docs/deployment.md): Dockerfile, Northflank, production env
+- [Request Lifecycle](/docs/lifecycle.md): socat forks bootstrap/handle per request
+- [The Binaries](/docs/binaries.md): socat, awk, mv, tail, and friends
+- [Routing](/docs/routing.md): route GET and BASH_REMATCH
+- [Controllers](/docs/controllers.md): Functions with :: in the name
+- [Views & Blade](/docs/blade.md): Heredocs and e
+- [Validation](/docs/validation.md): validate rules in Bash
+- [Error Handling](/docs/errors.md): trap ERR and caller
+- [Logging](/docs/logging.md): Log::info to a file
+- [Artisan Console](/docs/artisan.md): ./artisan, tinker, make
+- [Broadcasting](/docs/broadcasting.md): Server-Sent Events via tail -F
+- [Concurrency](/docs/concurrency.md): Concurrency::run with child processes
+- [Events](/docs/events.md): Signals as the observer pattern
+- [Queues](/docs/queues.md): Job files claimed with mv
+- [Task Scheduling](/docs/scheduling.md): cron, sleep, flock
+- [Database](/docs/database.md): sqlite3 or psql
+- [Migrations & Seeding](/docs/migrations.md): SQL with a tiny grammar
+- [Eloquent](/docs/eloquent.md): Models as pipelines of Unix tools
+- [Eloquent Relationships](/docs/eloquent-relationships.md): withCount with join and uniq
+- [Testing](/docs/testing.md): bats and shellcheck
+- [Horizon](/docs/horizon.md): Who is working the queue
+- [Pulse](/docs/pulse.md): A live feed of everything
+- [Sail](/docs/sail.md): docker compose wrapper
+
+## Site
+
+- [Home](/): Marketing page, laravel.com-styled
+- [Examples](/examples): Index of live demos
+- [GitHub](https://github.com/mrstebo/laravel-bash): Source
+- [Announcement](https://www.mrstebo.co.uk/introducing-laravel-bash/): Introducing Laravel Bash
+
+## Optional
+
+- [llms-full.txt](/llms-full.txt): Every docs page concatenated, sidebar order
+- [sitemap.xml](/sitemap.xml): Indexable URLs for search engines

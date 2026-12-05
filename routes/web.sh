@@ -20,13 +20,21 @@ route GET  /docs                   DocsController::index
 route GET  /docs/search            DocsController::search
 route GET  /docs/{page}            DocsController::show
 route GET  /broadcasting/{channel} broadcast::stream
+route GET  /robots.txt             seo::robots
+route GET  /sitemap.xml            seo::sitemap
+route GET  /llms.txt               seo::llms
+route GET  /llms-full.txt          seo::llms_full
 
 welcome() {
-  LAYOUT=site view welcome title="Laravel Bash - The shell framework for web artisans"
+  LAYOUT=site view welcome \
+    title="Laravel Bash - The shell framework for web artisans" \
+    description="Laravel for the shell: routing, Eloquent, Blade, queues, events and broadcasting, built from Bash and the Unix tools already on your server. Satire that actually works."
 }
 
 examples() {
-  LAYOUT=site view examples title="Examples - Laravel Bash"
+  LAYOUT=site view examples \
+    title="Examples - Laravel Bash" \
+    description="Live demos of Laravel Bash: queues with mv, broadcasting with tail -F, Pulse, Artisan, concurrency, and the rest of the framework running in Bash."
 }
 
 # A route that always fails, to show the exception handler (trap ERR) and its stack trace (caller).

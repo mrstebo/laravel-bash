@@ -141,6 +141,7 @@
                   "runtimeEnvironment": {
                     "APP_ENV": "production",
                     "APP_DEBUG": "false",
+                    "APP_URL": "https://laravel-bash.mrstebo.co.uk",
                     "APP_DEMO": "true",
                     "DB_CONNECTION": "pgsql",
                     "PGSSLMODE": "require",

@@ -34,6 +34,7 @@ There's no `.env` in production. Set real environment variables instead:
 ```bash
 APP_ENV=production
 APP_DEBUG=false                                # error pages without the stack trace
+APP_URL=https://laravel-bash.mrstebo.co.uk     # canonical URL for sitemap, Open Graph, llms.txt
 DB_CONNECTION=pgsql                            # with DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD
 PGSSLMODE=require                              # psql reads this itself
 TRUSTED_PROXY_HEADER=X-Envoy-External-Address  # see Rate Limiting in the routing docs

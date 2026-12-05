@@ -38,7 +38,7 @@ DocsController::show() {
   [[ $page =~ ^[a-z0-9-]+$ && -f docs/$page.md ]] || abort 404
 
   local -a nav
-  local i category name slug eyebrow='' prev='' next='' title body toc
+  local i category name slug eyebrow='' prev='' next='' title body toc description
   mapfile -t nav < <(docs::nav)
   for i in "${!nav[@]}"; do
     IFS=$'\t' read -r category name slug <<< "${nav[i]}"
@@ -50,6 +50,8 @@ DocsController::show() {
 
   title=$(grep -m 1 '^# ' "docs/$page.md")
   title=${title#\# }
+  description=$(seo::description_from_markdown "docs/$page.md")
+  [[ -n $description ]] || description="$title - Laravel Bash documentation"
   # Two passes over the same file: one for the page, one for "On this page".
   body=$(awk -f framework/markdown.awk "docs/$page.md")
   toc=$(awk -v toc=1 -f framework/markdown.awk "docs/$page.md")

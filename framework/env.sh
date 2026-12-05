@@ -18,8 +18,8 @@ env::load() {
     [[ -v $key ]] || export "$key=$value"   # real environment variables win
   done < "$file"
 
-  : "${APP_NAME:=Laravel Bash}" "${APP_ENV:=production}" "${APP_DEBUG:=false}" "${DB_CONNECTION:=sqlite}"
-  export APP_NAME APP_ENV APP_DEBUG DB_CONNECTION
+  : "${APP_NAME:=Laravel Bash}" "${APP_ENV:=production}" "${APP_DEBUG:=false}" "${APP_URL:=http://localhost:8000}" "${DB_CONNECTION:=sqlite}"
+  export APP_NAME APP_ENV APP_DEBUG APP_URL DB_CONNECTION
 }
 
 config() {
