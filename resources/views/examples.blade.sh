@@ -60,7 +60,7 @@ example /orders "Orders" events \
   'kill -USR1' trap 'tail -F'
 example /artisan "Artisan" artisan \
   "Run Artisan commands from the browser and see their output in every tab. The scheduler posts here every minute." \
-  sed flock 'date +%s'
+  sed flock 'printf %(%s)T'
 example /pulse "Pulse" pulse \
   "Every request, job, event and command, live, in one feed." \
   'tail -F' jq 'text/event-stream'

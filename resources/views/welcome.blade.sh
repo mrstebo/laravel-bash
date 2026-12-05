@@ -189,7 +189,7 @@ schedule queue:retry hourly
 
 <span class="c"># The one line of cron you need. It was always Bash.</span>
 * * * * * cd /var/www/html &amp;&amp; ./artisan schedule:run</pre>
-      <aside><h3>On the minute, every minute</h3><code>schedule:work</code> sleeps until the next minute boundary using <code>date +%s</code>, so it never drifts. <code>flock -n</code> stops a slow command from overlapping itself.<br><a href="/docs/scheduling">Scheduling docs &rarr;</a></aside>
+      <aside><h3>On the minute, every minute</h3><code>schedule:work</code> sleeps until the next minute boundary, worked out with <code>printf '%(%s)T'</code>, so it never drifts. <code>flock -n</code> stops a slow command from overlapping itself.<br><a href="/docs/scheduling">Scheduling docs &rarr;</a></aside>
     </div>
   </div>
 </div>
@@ -233,7 +233,7 @@ schedule queue:retry hourly
       <a class="card" href="/docs/events"><h3>Events</h3><p>Listeners that wake up the moment something happens, with nothing to poll.</p><div class="chips"><span>kill -USR1</span><span>trap</span></div></a>
       <a class="card" href="/docs/broadcasting"><h3>Broadcasting</h3><p>Real-time updates in every open tab, with no WebSocket server to run.</p><div class="chips"><span>tail -F</span><span>text/event-stream</span></div></a>
       <a class="card" href="/docs/concurrency"><h3>Concurrency</h3><p>Run slow things at the same time, and get the results back in order.</p><div class="chips"><span>&amp;</span><span>wait</span><span>mktemp</span></div></a>
-      <a class="card" href="/docs/scheduling"><h3>Task Scheduling</h3><p>Scheduled commands that run on the minute and never overlap.</p><div class="chips"><span>date +%s</span><span>flock -n</span></div></a>
+      <a class="card" href="/docs/scheduling"><h3>Task Scheduling</h3><p>Scheduled commands that run on the minute and never overlap.</p><div class="chips"><span>printf %(%s)T</span><span>flock -n</span></div></a>
       <a class="card" href="/docs/artisan"><h3>Artisan</h3><p>Migrations, tinker, route:list, the make commands, and <code>./artisan dev</code>, which runs everything at once.</p><div class="chips"><span>wait -n</span><span>column -t</span></div></a>
       <a class="card" href="/docs/testing"><h3>Testing</h3><p>A test suite and a static analyser, run in CI on every push.</p><div class="chips"><span>bats</span><span>shellcheck</span></div></a>
       <a class="card" href="/docs/sail"><h3>Sail</h3><p>The whole stack in Docker Compose, with SQLite or Postgres, on any machine.</p><div class="chips"><span>docker compose</span><span>postgres:17</span></div></a>
