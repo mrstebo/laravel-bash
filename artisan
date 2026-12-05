@@ -9,7 +9,9 @@ artisan::serve() {
   local port=${PORT:-8000}
   artisan::info "Server running on [http://0.0.0.0:$port]."
   printf '  \e[90mPress Ctrl+C to stop the server\e[0m\n\n'
-  exec socat "TCP-LISTEN:$port,reuseaddr,fork" "EXEC:$BASE_PATH/bootstrap/handle"
+  # max-children: at most this many requests at once. The rest wait in the listen queue.
+  # Each open Server-Sent Events stream holds one until the tab closes.
+  exec socat "TCP-LISTEN:$port,reuseaddr,fork,max-children=${MAX_CHILDREN:-64}" "EXEC:$BASE_PATH/bootstrap/handle"
 }
 
 artisan::about() {
@@ -75,6 +77,7 @@ artisan::list() {
   migrate              Run the database migrations (--seed to seed)
   migrate:fresh        Drop all tables and re-run all migrations (--seed to seed)
   db:seed              Seed the database (--class=Name for one seeder)
+  demo:reset           Start the demo again with a freshly seeded database
   queue:work           Start processing jobs (--workers=N)
   queue:failed         List all of the failed queue jobs
   queue:retry          Retry all failed queue jobs
