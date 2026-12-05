@@ -18,7 +18,7 @@ artisan::make_controller() {
 # shellcheck shell=bash
 
 $name::index() {
-  view welcome
+  LAYOUT=site view welcome
 }
 STUB
 }

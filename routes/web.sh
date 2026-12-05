@@ -3,6 +3,7 @@
 # Web routes. Bash allows :: in function names, so controllers keep their Laravel names.
 
 route GET  /                       welcome
+route GET  /examples               examples
 route GET  /dashboard              DashboardController::index
 route GET  /posts                  PostController::index
 route GET  /posts/create           PostController::create
@@ -21,7 +22,11 @@ route GET  /docs/{page}            DocsController::show
 route GET  /broadcasting/{channel} broadcast::stream
 
 welcome() {
-  view welcome
+  LAYOUT=site view welcome title="Laravel Bash - The shell framework for web artisans"
+}
+
+examples() {
+  LAYOUT=site view examples title="Examples - Laravel Bash"
 }
 
 # A route that always fails, to show the exception handler (trap ERR) and its stack trace (caller).
