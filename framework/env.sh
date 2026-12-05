@@ -6,7 +6,8 @@
 
 env::load() {
   local file=$1 key value
-  [[ -f $file ]] || return 0
+  # In production there's often no .env, only real environment variables. The defaults still apply.
+  [[ -f $file ]] || file=/dev/null
   while IFS= read -r line || [[ -n $line ]]; do
     [[ $line =~ ^[[:space:]]*([A-Z_][A-Z0-9_]*)=(.*)$ ]] || continue
     key=${BASH_REMATCH[1]} value=${BASH_REMATCH[2]}
