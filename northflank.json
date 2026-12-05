@@ -127,7 +127,8 @@
                   ],
                   "spec": {
                     "accessMode": "ReadWriteOnce",
-                    "storageSize": 1024
+                    "storageSize": 1024,
+                    "storageClassName": "ssd"
                   },
                   "attachedObjects": [
                     {

@@ -52,6 +52,6 @@ Proxies close connections that go quiet. Broadcasting streams send a `: ping` co
 
 ## Northflank
 
-The repository has a [Northflank](https://northflank.com) template in `northflank.json`. It creates a project, a combined service that builds the `Dockerfile` on every push to `main`, and a 1 GB volume at `storage/`. The service uses the `recreate` deployment strategy: a volume can only be mounted by one container at a time, so the old container has to stop before the new one starts.
+The repository has a [Northflank](https://northflank.com) template in `northflank.json`. It creates a project, a combined service that builds the `Dockerfile` on every push to `main`, and a 1 GB SSD volume at `storage/`. The service uses the `recreate` deployment strategy: a volume can only be mounted by one container at a time, so the old container has to stop before the new one starts.
 
 With GitOps switched on for the template, Northflank reads the template from the repository and runs it again whenever `northflank.json` changes on `main`. There's no deploy pipeline.
