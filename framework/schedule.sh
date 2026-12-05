@@ -27,7 +27,7 @@ schedule::due() {
 }
 
 artisan::schedule_run() {
-  local i command lock ran=0
+  local i command lock output ran=0
   for i in "${!SCHEDULE_COMMANDS[@]}"; do
     schedule::due "${SCHEDULE_FREQUENCIES[i]}" || continue
     command=${SCHEDULE_COMMANDS[i]}
@@ -35,7 +35,12 @@ artisan::schedule_run() {
     printf '  %(%F %T)T Running [./artisan %s]\n' -1 "$command"
     # withoutOverlapping(): flock -n takes the lock, or gives up at once if a previous run still holds it.
     # shellcheck disable=SC2086
-    flock -n "$lock" ./artisan $command || printf '  Skipped [%s]: still running\n' "$command"
+    if output=$(flock -n "$lock" ./artisan $command 2>&1); then
+      printf '%s\n' "$output"
+      broadcast artisan CommandFinished "$(json command="$command" source=schedule exit=0 output="$(artisan::plain <<< "$output")")"
+    else
+      printf '  Skipped [%s]: still running, or failed\n' "$command"
+    fi
     ran=1
   done
   (( ran )) || printf '  No scheduled commands are ready to run.\n'

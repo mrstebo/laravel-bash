@@ -5,7 +5,7 @@
 # they carry no data, and two that arrive close together can be merged into one. So `event` writes
 # the payload to a log file first, then rings the doorbell, and the listener reads everything new.
 
-EVENT_LOG=storage/events/events.log
+EVENT_LOG=${EVENT_LOG:-storage/events/events.log}
 declare -gA LISTENERS=()
 
 # listen OrderShipped SendShipmentNotification
@@ -17,8 +17,9 @@ listen() {
 event() {
   local name=$1 payload
   shift
-  payload=$(event::payload "$@")
+  payload=$(json "$@")
   printf '%s\t%s\n' "$name" "$payload" >> "$EVENT_LOG"
+  broadcast events EventDispatched "$(json event="$name" payload="$payload")"
 
   # Events that implement ShouldBroadcast define a broadcastOn function.
   if declare -F "$name::broadcastOn" > /dev/null; then
@@ -30,16 +31,6 @@ event() {
   fi
 }
 
-# key=value pairs to a JSON object, with jq doing the quoting.
-event::payload() {
-  local pair
-  local -a args=()
-  for pair in "$@"; do
-    args+=(--arg "${pair%%=*}" "${pair#*=}")
-  done
-  jq -cn '$ARGS.named' "${args[@]}"
-}
-
 event::drain() {
   local line name payload listener
   local -a lines
@@ -48,7 +39,11 @@ event::drain() {
   for line in "${lines[@]}"; do
     IFS=$'\t' read -r name payload <<< "$line"
     for listener in ${LISTENERS[$name]-}; do
-      "$listener::handle" "$payload" || Log::error "Listener [$listener] failed for [$name]"
+      if "$listener::handle" "$payload"; then
+        broadcast events ListenerHandled "$(json listener="$listener" event="$name" pid="$$")"
+      else
+        Log::error "Listener [$listener] failed for [$name]"
+      fi
     done
   done
 }

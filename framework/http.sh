@@ -109,6 +109,7 @@ http::send() {
 http::access_log() {
   local ms=$(( (${EPOCHREALTIME/./} - ${REQUEST_STARTED/./}) / 1000 ))
   printf '  %(%F %T)T %-6s %-28s %s  %sms\n' -1 "$REQUEST_METHOD" "$REQUEST_TARGET" "$1" "$ms" >&4
+  broadcast requests RequestHandled "$(json method="$REQUEST_METHOD" path="$REQUEST_TARGET" status="$1" ms="$ms" pid="$$")"
 }
 
 # The exception handler. With set -E, this runs for any failing command in any function.

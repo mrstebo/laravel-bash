@@ -5,16 +5,6 @@
 # shellcheck source=bootstrap/app.sh
 source "$(dirname "$0")/bootstrap/app.sh"
 
-artisan::info()  { printf '\n   \e[30;46m INFO \e[0m %s\n\n' "$*"; }
-artisan::error() { printf '\n   \e[37;41m ERROR \e[0m %s\n\n' "$*" >&2; }
-
-# "  Label ........................ value"
-artisan::line() {
-  local dots
-  printf -v dots '%*s' $(( 64 - ${#1} - ${#2} )) ''
-  printf '  %s \e[90m%s\e[0m %s\n' "$1" "${dots// /.}" "$2"
-}
-
 artisan::serve() {
   local port=${PORT:-8000}
   artisan::info "Server running on [http://0.0.0.0:$port]."

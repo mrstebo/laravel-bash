@@ -23,6 +23,7 @@ dispatch() {
   echo >> "$tmp"
   mv "$tmp" "$QUEUE_PATH/pending/$id.job"
   Log::info "Dispatched [$job] as $id"
+  broadcast queue JobQueued "$(json id="$id" job="$job" args="$*")"
   printf '%s\n' "$id"
 }
 
@@ -34,14 +35,16 @@ queue::status_line() {
 
 # Run one claimed job in its own process, under timeout.
 queue::run() {
-  local worker=$1 file=$2 name job started ms code=0
-  name=${file##*/}
+  local worker=$1 file=$2 name id job started ms code=0
+  name=${file##*/} id=${name%.job}
   read -r job < "$file"
   started=$EPOCHREALTIME
+  broadcast queue JobProcessing "$(json id="$id" job="$job" worker="$worker" pid="$BASHPID")"
   timeout "${QUEUE_JOB_TIMEOUT:-60}" ./artisan queue:handle "$file" 2>> storage/logs/laravel.log || code=$?
   ms=$(( (${EPOCHREALTIME/./} - ${started/./}) / 1000 ))
   if (( code == 0 )); then
     rm -f "$file"
+    broadcast queue JobProcessed "$(json id="$id" job="$job" worker="$worker" ms="$ms")"
     queue::status_line "$worker" "$job" "${ms}ms DONE" 32
   else
     mv "$file" "$QUEUE_PATH/failed/${name%.job}.exit-$code.job"
@@ -50,6 +53,7 @@ queue::run() {
     else
       Log::error "Job [$job] failed with exit code $code"
     fi
+    broadcast queue JobFailed "$(json id="$id" job="$job" worker="$worker" ms="$ms" exit="$code")"
     queue::status_line "$worker" "$job" "${ms}ms FAIL" 31
   fi
 }
@@ -117,6 +121,7 @@ artisan::queue_retry() {
     mv "$file" "$QUEUE_PATH/pending/$(basename "${file%%.exit-*}").job"
     count=$((count + 1))
   done
+  broadcast queue JobsRetried "$(json count="$count")"
   artisan::info "Pushed $count failed job(s) back onto the queue."
 }
 
