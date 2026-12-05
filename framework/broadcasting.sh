@@ -30,28 +30,43 @@ broadcast::stream() {
 
   # A stream can't be buffered to work out Content-Length, so write straight to the socket on fd 3.
   http::stream text/event-stream
-  printf ': connected to %s\n\n' "$channel" >&3
+  printf ': connected to %s\n\n' "$channel" >&3 2> /dev/null || return 0
 
   # tail -F keeps following the file even if it's rotated or recreated.
   # grep --line-buffered sends each line on at once; without it, grep saves its output up in
   # 4 KB blocks because it's writing to a pipe, and the events arrive late, all together.
-  local pattern="^${channel}"$'\t'
+  # They run in a process substitution, so the loop below runs in this shell and can stop them.
+  # 3>&- : they don't get the socket, so they can't hold it open after this process has gone.
+  # trap - ERR : stopping them below isn't an error.
+  local pattern="^${channel}"$'\t' feed line
   [[ $channel == pulse ]] && pattern='.'
-  tail -n 0 -F "$BROADCAST_LOG" 2> /dev/null \
-    | grep --line-buffered -- "$pattern" \
-    | while :; do
-        if IFS=$'\t' read -r -t "$BROADCAST_HEARTBEAT" from event data; then
-          if [[ $channel == pulse ]]; then
-            printf 'event: pulse\ndata: {"channel":"%s","event":"%s","data":%s}\n\n' "$from" "$event" "$data"
-          else
-            printf 'event: %s\ndata: %s\n\n' "$event" "$data"
-          fi
-        elif (( $? > 128 )); then
-          # read -t timed out. A comment line keeps proxies from closing a quiet connection, and if
-          # the visitor has gone, writing to the closed socket ends this process now, not at the next event.
-          printf ': ping\n\n'
-        else
-          break   # tail stopped
-        fi
-      done >&3
+  exec {feed}< <(trap - ERR; tail -n 0 -F "$BROADCAST_LOG" 2> /dev/null 3>&- | grep --line-buffered -- "$pattern" 3>&-)
+  local feed_pid=$!
+
+  # A write to a socket the visitor has closed fails with EPIPE, rather than killing us with SIGPIPE,
+  # so the loop can tidy up after itself.
+  trap '' PIPE
+  while :; do
+    if IFS= read -r -t "$BROADCAST_HEARTBEAT" -u "$feed" line; then
+      broadcast::event "$channel" "$line" >&3 2> /dev/null || break
+    elif (( $? > 128 )); then
+      # read -t timed out. A comment line keeps proxies from closing a quiet connection, and if
+      # the visitor has gone, the write fails and the stream ends now, not at the next event.
+      printf ': ping\n\n' >&3 2> /dev/null || break
+    else
+      break   # tail stopped
+    fi
+  done
+  pkill -P "$feed_pid" 2> /dev/null || true   # tail and grep
+  exec {feed}<&-
+}
+
+broadcast::event() {
+  local from event data
+  IFS=$'\t' read -r from event data <<< "$2"
+  if [[ $1 == pulse ]]; then
+    printf 'event: pulse\ndata: {"channel":"%s","event":"%s","data":%s}\n\n' "$from" "$event" "$data"
+  else
+    printf 'event: %s\ndata: %s\n\n' "$event" "$data"
+  fi
 }

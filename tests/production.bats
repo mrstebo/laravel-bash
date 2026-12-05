@@ -95,3 +95,13 @@ post() {
   run env -i PATH="$PATH" BASE_PATH="$BASE_PATH" bash -c 'cd /tmp && source "$BASE_PATH/framework/env.sh" && env::load /nonexistent/.env && echo "$APP_ENV $APP_DEBUG $DB_CONNECTION"'
   [[ $output == "production false sqlite" ]]
 }
+
+@test "a stream stops, and stops tail, when the visitor goes" {
+  export BROADCAST_HEARTBEAT=1
+  # head reads up to ": connected" and exits, like a closed tab. The next ping fails, and the stream
+  # ends. SIGPIPE is ignored, as it is under socat, so a write fails with EPIPE instead of killing us.
+  run timeout 5 bash -c "trap '' PIPE; '$BASE_PATH/bootstrap/handle' < <(printf 'GET /broadcasting/quiet HTTP/1.1\r\n\r\n') 2> /dev/null | head -n 7"
+  [[ $status -eq 0 ]]
+  ! pgrep -f "tail -n 0 -F $BROADCAST_LOG"
+  [[ ! -s $LOG_PATH ]] || ! grep -q ERROR "$LOG_PATH"
+}
