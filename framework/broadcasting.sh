@@ -38,9 +38,12 @@ broadcast::stream() {
   # They run in a process substitution, so the loop below runs in this shell and can stop them.
   # 3>&- : they don't get the socket, so they can't hold it open after this process has gone.
   # trap - ERR : stopping them below isn't an error.
+  # --pid=$$ : tail exits by itself once this process has gone, however it went. When the visitor
+  # leaves, socat ends this process with SIGTERM before it can stop them, and then grep and the
+  # subshell would live on with nobody to read from them.
   local pattern="^${channel}"$'\t' feed line
   [[ $channel == pulse ]] && pattern='.'
-  exec {feed}< <(trap - ERR; tail -n 0 -F "$BROADCAST_LOG" 2> /dev/null 3>&- | grep --line-buffered -- "$pattern" 3>&-)
+  exec {feed}< <(trap - ERR; tail -n 0 -F --pid=$$ "$BROADCAST_LOG" 2> /dev/null 3>&- | grep --line-buffered -- "$pattern" 3>&-)
   local feed_pid=$!
 
   # A write to a socket the visitor has closed fails with EPIPE, rather than killing us with SIGPIPE,
