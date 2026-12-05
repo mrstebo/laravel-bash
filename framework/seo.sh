@@ -4,7 +4,9 @@
 seo::canonical() {
   local base=${APP_URL%/} path=${REQUEST_PATH:-/}
   path=${path%/}
-  [[ -n $path ]] || path=/
+  if [[ -z $path ]]; then
+    path=/
+  fi
   printf '%s%s' "$base" "$path"
 }
 
@@ -15,17 +17,24 @@ seo::head() {
   local canonical og_type=${og_type:-website}
   canonical=$(seo::canonical)
 
-  [[ -n $page_desc ]] && printf '  <meta name="description" content="%s">\n' "$(e "$page_desc")"
+  # Use if, not &&: with set -E, a failing [[ in an &&-list still trips the ERR trap.
+  if [[ -n $page_desc ]]; then
+    printf '  <meta name="description" content="%s">\n' "$(e "$page_desc")"
+  fi
   printf '  <link rel="canonical" href="%s">\n' "$(e "$canonical")"
   printf '  <link rel="describedby" href="%s/llms.txt">\n' "$(e "${APP_URL%/}")"
   printf '  <meta property="og:title" content="%s">\n' "$(e "$page_title")"
-  [[ -n $page_desc ]] && printf '  <meta property="og:description" content="%s">\n' "$(e "$page_desc")"
+  if [[ -n $page_desc ]]; then
+    printf '  <meta property="og:description" content="%s">\n' "$(e "$page_desc")"
+  fi
   printf '  <meta property="og:url" content="%s">\n' "$(e "$canonical")"
   printf '  <meta property="og:type" content="%s">\n' "$(e "$og_type")"
   printf '  <meta property="og:site_name" content="%s">\n' "$(e "${APP_NAME:-Laravel Bash}")"
   printf '  <meta name="twitter:card" content="summary">\n'
   printf '  <meta name="twitter:title" content="%s">\n' "$(e "$page_title")"
-  [[ -n $page_desc ]] && printf '  <meta name="twitter:description" content="%s">\n' "$(e "$page_desc")"
+  if [[ -n $page_desc ]]; then
+    printf '  <meta name="twitter:description" content="%s">\n' "$(e "$page_desc")"
+  fi
 }
 
 # First prose paragraph of a Markdown file, trimmed for meta description length.
