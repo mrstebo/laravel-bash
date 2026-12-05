@@ -18,16 +18,16 @@ PostController::create() {
 }
 
 PostController::store() {
-  if ! validate title  "required|min:3|max:80" \
-                body   "required|min:20" \
-                status "required|in:published,draft"; then
+  if ! form_request StorePostRequest; then
     status 422
     view posts.create title="New post"
     return
   fi
 
   local id
-  id=$(Post::create title="$(request title)" body="$(request body)" status="$(request status)")
+  local -a data
+  validated data
+  id=$(Post::create "${data[@]}")
   Log::info "Created post #$id"
   redirect "/posts/$id"
 }
