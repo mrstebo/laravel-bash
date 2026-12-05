@@ -50,18 +50,52 @@ Like Laravel, a `migrations` table records each one, and `migrate` skips those i
 
 ## Seeding
 
-Seeders live in `database/seeders`. `DatabaseSeeder::run` is called by `db:seed` and `--seed`:
+Seeders live in `database/seeders`, one per file, and each one is a function called `<Name>::run`. `db:seed` and `--seed` run `DatabaseSeeder`, which runs the others with `call`, in order:
 
 ```bash
+# database/seeders/DatabaseSeeder.sh
 DatabaseSeeder::run() {
+  call PostSeeder CommentSeeder
+}
+```
+
+```bash
+# database/seeders/PostSeeder.sh
+PostSeeder::run() {
   local title status votes body
   while IFS='|' read -r title status votes body; do
-    Post::create title="$title" status="$status" votes="$votes" body="$body"
+    Post::create title="$title" status="$status" votes="$votes" body="$body" > /dev/null
   done <<'ROWS'
 Introducing Laravel Bash|published|342|Laravel now runs on PHP, Rust, Go and the shell you already have.
 Queues with mv|published|401|A rename is atomic, so four workers can share one folder.
 ROWS
 }
 ```
+
+```text
+   INFO  Seeding database.
+
+  PostSeeder ............................................... RUNNING
+  PostSeeder ............................................. 31ms DONE
+  CommentSeeder ............................................ RUNNING
+  CommentSeeder .......................................... 41ms DONE
+```
+
+To run one seeder on its own:
+
+```bash
+./sail artisan db:seed --class=PostSeeder
+```
+
+### Writing seeders
+
+```bash
+./sail artisan make:seeder UserSeeder
+```
+
+This creates `database/seeders/UserSeeder.sh`. Add it to `DatabaseSeeder::run` with `call UserSeeder`. There's no need to register it anywhere else, because `bootstrap/app.sh` sources every file in `database/seeders`.
+
+> [!NOTE]
+> Laravel resolves seeders from its service container, so they can ask for dependencies in their constructors. Laravel Bash has no classes and no container. It looks functions up by name when they're called, so `call` only needs the name, and `declare -F` checks that it exists first.
 
 There are no factories. There is a heredoc, and a pipe character you hope nobody uses in a title.

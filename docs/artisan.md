@@ -86,6 +86,7 @@ artisan::podcasts_publish() {
 ./sail artisan make:controller UserController
 ./sail artisan make:model Comment
 ./sail artisan make:job SendNewsletter
+./sail artisan make:seeder UserSeeder
 ```
 
 The stubs are heredocs. `make:model` works out the table name with `sed -E 's/([a-z0-9])([A-Z])/\1_\2/g'` and `${table,,}`, then adds an `s`. It does not know about irregular plurals.
