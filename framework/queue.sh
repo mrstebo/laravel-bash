@@ -40,7 +40,7 @@ queue::run() {
   read -r job < "$file"
   started=$EPOCHREALTIME
   broadcast queue JobProcessing "$(json id="$id" job="$job" worker="$worker" pid="$BASHPID")"
-  timeout "${QUEUE_JOB_TIMEOUT:-60}" ./artisan queue:handle "$file" 2>> storage/logs/laravel.log || code=$?
+  timeout "${QUEUE_JOB_TIMEOUT:-60}" ./artisan queue:handle "$file" 2>> "$LOG_PATH" || code=$?
   ms=$(( (${EPOCHREALTIME/./} - ${started/./}) / 1000 ))
   if (( code == 0 )); then
     rm -f "$file"

@@ -33,14 +33,14 @@ dev::stop() {
 artisan::dev() {
   local pid code
   artisan::info "Starting the server, 4 queue workers, the event listener, the scheduler and the log."
-  touch storage/logs/laravel.log
+  touch "$LOG_PATH"
   trap 'dev::stop; exit 0' INT TERM
 
   dev::start server   35 ./artisan serve
   dev::start queue    36 ./artisan queue:work --workers=4
   dev::start events   33 ./artisan event:listen
   dev::start schedule 32 ./artisan schedule:work
-  dev::start log      90 tail -n 0 -F storage/logs/laravel.log   # Laravel Pail is tail -F
+  dev::start log      90 tail -n 0 -F "$LOG_PATH"   # Laravel Pail is tail -F
 
   # Like concurrently --kill-others: when any of them stops, stop the rest.
   wait -n -p pid || code=$?
