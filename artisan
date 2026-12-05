@@ -74,7 +74,7 @@ artisan::list() {
   route:list           List all registered routes
   migrate              Run the database migrations (--seed to seed)
   migrate:fresh        Drop all tables and re-run all migrations (--seed to seed)
-  db:seed              Seed the database
+  db:seed              Seed the database (--class=Name for one seeder)
   queue:work           Start processing jobs (--workers=N)
   queue:failed         List all of the failed queue jobs
   queue:retry          Retry all failed queue jobs
@@ -86,6 +86,7 @@ artisan::list() {
   make:controller      Create a new controller
   make:model           Create a new model
   make:job             Create a new job
+  make:seeder          Create a new seeder
 
 TXT
 }

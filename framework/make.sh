@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# make:controller, make:model and make:job. The stubs are heredocs.
+# make:controller, make:model, make:job and make:seeder. The stubs are heredocs.
 
 make::write() {
   local path=$1
@@ -41,6 +41,18 @@ artisan::make_job() {
 
 $name::handle() {
   Log::info "Handling $name with: \$*"
+}
+STUB
+}
+
+artisan::make_seeder() {
+  local name=${1:?Usage: ./artisan make:seeder UserSeeder}
+  make::write "database/seeders/$name.sh" <<STUB
+# shellcheck shell=bash
+# Add it to DatabaseSeeder::run with: call $name
+
+$name::run() {
+  :
 }
 STUB
 }

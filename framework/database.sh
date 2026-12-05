@@ -83,7 +83,7 @@ artisan::migrate() {
   done
   (( ran )) || printf '   Nothing to migrate.\n'
   echo
-  (( seed )) && artisan::db_seed
+  (( seed )) && artisan::db_seed --class=DatabaseSeeder
   return 0
 }
 
@@ -94,8 +94,38 @@ artisan::migrate_fresh() {
   artisan::migrate "$@"
 }
 
+# Seeders. Each one is a function called <Name>::run, in database/seeders/<Name>.sh, which
+# bootstrap/app.sh has already sourced. DatabaseSeeder lists the others with call, in order:
+#
+#   DatabaseSeeder::run() {
+#     call PostSeeder CommentSeeder
+#   }
+#
+# Laravel resolves seeder classes from its service container. Bash has no classes and no container,
+# but it does look functions up by name when they're called, so a name is all a seeder needs.
+seeder::exists() {
+  declare -F "$1::run" > /dev/null && return 0
+  artisan::error "Seeder [$1] not found. It should be a $1::run function in database/seeders/$1.sh."
+  return 1
+}
+
+call() {
+  local seeder started
+  for seeder in "$@"; do
+    seeder::exists "$seeder" || return 1
+    artisan::line "$seeder" "RUNNING"
+    started=$EPOCHREALTIME
+    "$seeder::run"
+    artisan::line "$seeder" "$(( (${EPOCHREALTIME/./} - ${started/./}) / 1000 ))ms DONE"
+  done
+}
+
+# ./artisan db:seed, or ./artisan db:seed --class=PostSeeder for just one.
 artisan::db_seed() {
+  local seeder=DatabaseSeeder
+  [[ ${1:-} == --class=* ]] && seeder=${1#--class=}
+  seeder::exists "$seeder" || return 1
   printf '   \e[30;46m INFO \e[0m Seeding database.\n\n'
-  DatabaseSeeder::run
+  "$seeder::run"
   echo
 }
