@@ -2,6 +2,14 @@
 # The database layer. Both drivers print tab-separated text with a header row,
 # which is the only thing the rest of Eloquent needs to agree on.
 
+# The program the connection runs every query through: sqlite3 or psql.
+DB::client() {
+  case $DB_CONNECTION in
+    pgsql) printf psql ;;
+    *)     printf sqlite3 ;;
+  esac
+}
+
 DB::sqlite_path() { printf '%s' "${DB_SQLITE_PATH:-database/database.sqlite}"; }
 
 DB::cli() {

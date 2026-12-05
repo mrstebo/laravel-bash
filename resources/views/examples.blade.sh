@@ -35,7 +35,7 @@ HTML
 
 example /posts "Posts" eloquent \
   "A blog, with published posts sorted by votes and comment counts joined in. The query is a pipeline." \
-  sqlite3 awk sort join
+  "$(DB::client)" awk sort join
 example /posts/create "New post" validation \
   "A form with Laravel's validation rules, error messages and old input. Submit it empty to see them." \
   '[[ =~ ]]' '${#value}'

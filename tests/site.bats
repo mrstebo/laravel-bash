@@ -22,3 +22,11 @@ load test_helper
   run "$BASE_PATH/artisan" --version
   [[ $output == "Laravel Bash Alpha" ]]
 }
+
+@test "the posts example names the database client the connection uses" {
+  run http GET /examples
+  [[ $output == *"<span>sqlite3</span><span>awk</span>"* ]]
+  export DB_CONNECTION=pgsql
+  run http GET /examples
+  [[ $output == *"<span>psql</span><span>awk</span>"* ]]
+}
