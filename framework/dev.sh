@@ -30,8 +30,22 @@ dev::stop() {
   wait
 }
 
+# In production, a volume mounted over storage/ starts empty and hides the folders the image came
+# with. Make them again, and migrate and seed a database that isn't there yet.
+dev::prepare() {
+  local database
+  mkdir -p storage/{logs,events,broadcasts,framework/throttle} "$QUEUE_PATH"/{pending,processing,failed}
+  [[ $DB_CONNECTION == sqlite ]] || return 0
+  database=$(DB::sqlite_path)
+  [[ -s $database ]] && return 0
+  mkdir -p "$(dirname "$database")"
+  artisan::info "There's no database at [$database] yet. Migrating and seeding it."
+  ./artisan migrate --seed
+}
+
 artisan::dev() {
   local pid code
+  dev::prepare
   artisan::info "Starting the server, 4 queue workers, the event listener, the scheduler and the log."
   touch "$LOG_PATH"
   trap 'dev::stop; exit 0' INT TERM
