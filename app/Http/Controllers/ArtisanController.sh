@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# The Artisan playground. A request runs a real ./artisan process, then broadcasts what it printed.
+# The Artisan example. A request runs a real ./artisan process, then broadcasts what it printed.
 # Only commands on this list can be run: a web page that runs any command is called a backdoor.
 
 ARTISAN_COMMANDS=(inspire about route:list horizon queue:failed schedule:list)

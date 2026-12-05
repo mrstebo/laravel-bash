@@ -26,7 +26,7 @@ cp .env.example .env
 ./sail artisan migrate --seed
 ```
 
-Then open [localhost:8000](http://localhost:8000). The container runs `./artisan dev`, which starts the web server, four queue workers, the event listener and the scheduler, so the [Queues](/queues), [Artisan](/artisan) and [Pulse](/pulse) playgrounds work straight away.
+Then open [localhost:8000](http://localhost:8000). The container runs `./artisan dev`, which starts the web server, four queue workers, the event listener and the scheduler, so the [examples](/examples) work straight away.
 
 > [!NOTE]
 > There is no Composer. There is no installer. There is `git clone`, which is how all software was installed before 2012.

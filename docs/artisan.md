@@ -109,4 +109,4 @@ The stubs are heredocs. `make:model` works out the table name with `sed -E 's/([
 | `schedule:run` / `schedule:work` / `schedule:list` | The scheduler |
 | `test` | shellcheck, then bats |
 
-Some of them can be run from the browser on the [Artisan playground](/artisan).
+Some of them can be run from the browser on the [Artisan example](/artisan).

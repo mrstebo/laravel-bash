@@ -57,4 +57,4 @@ flock -n "storage/framework/schedule-inspire.lock" ./artisan inspire
 
 ## Output
 
-Each scheduled command's output is broadcast on the `artisan` channel, so it appears on the [Artisan](/artisan) playground every minute.
+Each scheduled command's output is broadcast on the `artisan` channel, so it appears on the [Artisan](/artisan) example every minute.

@@ -8,7 +8,7 @@ Laravel already runs on [Rust](https://laravel.com/blog/introducing-laravel-for-
 
 ## Getting started
 
-Laravel Bash needs Bash 5. macOS ships Bash 3.2, so it runs in Docker with Sail:
+Laravel Bash is in **Alpha** (`./artisan --version`). It needs Bash 5. macOS ships Bash 3.2, so it runs in Docker with Sail:
 
 ```bash
 git clone https://github.com/mrstebo/laravel-bash.git
@@ -24,6 +24,8 @@ Then open [localhost:8000](http://localhost:8000). The container runs `./artisan
 
 | Page | What it shows |
 |---|---|
+| [/](http://localhost:8000) | The home page, styled like laravel.com, with numbers counted live by the process that rendered it |
+| [/examples](http://localhost:8000/examples) | Every example below, with the programs each one is made of |
 | [/docs](http://localhost:8000/docs) | The documentation, styled like Laravel's, written in Markdown and rendered by `awk` |
 | [/queues](http://localhost:8000/queues) | Buttons that dispatch jobs, and four workers racing to `mv` them, live |
 | [/artisan](http://localhost:8000/artisan) | Buttons that run Artisan commands, with the output broadcast to every tab |

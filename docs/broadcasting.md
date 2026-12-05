@@ -66,7 +66,7 @@ Open the [Orders](/orders) page in two tabs and ship something. Both tabs are se
 | `orders` | `OrderShipped` | `event OrderShipped` |
 | `queue` | `JobQueued`, `JobProcessing`, `JobProcessed`, `JobFailed`, `JobsRetried` | `dispatch` and the workers |
 | `events` | `EventDispatched`, `ListenerHandled` | `event` and the listener |
-| `artisan` | `CommandFinished` | The Artisan playground and the scheduler |
+| `artisan` | `CommandFinished` | The Artisan example and the scheduler |
 | `requests` | `RequestHandled` | Every request |
 
 ## Why not WebSockets?
@@ -76,4 +76,4 @@ Reverb speaks the Pusher protocol over WebSockets. To do that in Bash, we'd need
 SSE is one-way, server to browser, which is all broadcasting needs. The browser talks back with ordinary form posts.
 
 > [!NOTE]
-> Browsers allow only six HTTP/1.1 connections to one host, and every open SSE stream uses one. With seven playground tabs open, the seventh waits.
+> Browsers allow only six HTTP/1.1 connections to one host, and every open SSE stream uses one. With seven live tabs open, the seventh waits.

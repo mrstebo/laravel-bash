@@ -33,4 +33,4 @@ The job counts are globs: `pending=("$QUEUE_PATH"/pending/*.job)`, then `${#pend
 watch -n 1 ./artisan horizon
 ```
 
-For something with more colours, the [Queues](/queues) playground follows the `queue` broadcast channel.
+For something with more colours, the [Queues](/queues) example follows the `queue` broadcast channel.

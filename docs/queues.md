@@ -116,7 +116,7 @@ Kill a worker with `kill -9` and a new one takes its place. That's what Supervis
 
 ## Trying It
 
-The [Queues](/queues) playground has buttons that dispatch jobs, and shows every worker claiming and finishing them as it happens. Open it in two tabs.
+The [Queues](/queues) example has buttons that dispatch jobs, and shows every worker claiming and finishing them as it happens. Open it in two tabs.
 
 ## Why not a FIFO?
 

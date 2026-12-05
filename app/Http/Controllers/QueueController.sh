@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# The queue playground. Every button drops job files into storage/queue/pending/, and the workers
+# The Queues example. Every button drops job files into storage/queue/pending/, and the workers
 # started by ./artisan dev race to mv them. The page watches it all on the queue channel.
 
 QueueController::index() {

@@ -13,7 +13,7 @@ Everything worth watching already broadcasts something:
 | Requests | `http::access_log`, when the response has been sent |
 | Jobs | `dispatch`, and each worker as it claims and finishes a job |
 | Events | `event`, and the listener after it handles one |
-| Commands | The Artisan playground and the scheduler |
+| Commands | The Artisan example and the scheduler |
 
 The Pulse page follows the `pulse` channel. Every other channel's stream filters `broadcasts.log` with `grep --line-buffered "^channel"`. The `pulse` stream doesn't filter anything, and wraps each line with its channel name:
 

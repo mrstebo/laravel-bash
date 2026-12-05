@@ -73,6 +73,7 @@ See [Controllers](/docs/controllers).
 
 ```text
   GET    / ........................................... welcome
+  GET    /examples ................................... examples
   GET    /dashboard .................................. DashboardController::index
   GET    /posts ...................................... PostController::index
   GET    /posts/create ............................... PostController::create
