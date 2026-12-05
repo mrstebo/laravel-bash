@@ -107,7 +107,15 @@
                   ],
                   "disabledCI": false,
                   "buildConfiguration": {
-                    "pathIgnoreRules": [],
+                    "pathIgnoreRules": [
+                      "README.md",
+                      "LICENSE",
+                      "tests/**",
+                      ".github/**",
+                      "compose.yaml",
+                      "sail",
+                      "northflank.json"
+                    ],
                     "isAllowList": false,
                     "ciIgnoreFlagsEnabled": false
                   },
