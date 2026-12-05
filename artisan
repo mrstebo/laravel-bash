@@ -15,7 +15,7 @@ artisan::serve() {
 artisan::about() {
   printf '\n  \e[32mEnvironment\e[0m\n'
   artisan::line "Application Name" "$APP_NAME"
-  artisan::line "Laravel Bash Version" "0.1.0-beta"
+  artisan::line "Laravel Bash Version" "Alpha"
   artisan::line "Bash Version" "${BASH_VERSION%%(*}"
   artisan::line "Environment" "$APP_ENV"
   artisan::line "Debug Mode" "$( [[ $APP_DEBUG == true ]] && echo ENABLED || echo OFF )"
@@ -61,7 +61,7 @@ artisan::tinker() {
 artisan::list() {
   cat <<'TXT'
 
-  Laravel Bash 0.1.0-beta
+  Laravel Bash Alpha
 
   Usage: ./artisan <command> [options]
 
@@ -95,6 +95,7 @@ shift || true
 
 case $command in
   list|help)        artisan::list ;;
+  -V|--version)     echo "Laravel Bash Alpha" ;;
   about)            artisan::about ;;
   inspire)          artisan::inspire ;;
   serve)            artisan::serve "$@" ;;

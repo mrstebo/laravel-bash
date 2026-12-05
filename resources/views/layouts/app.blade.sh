@@ -46,13 +46,18 @@ cat <<HTML
     .c-requests { color: var(--cyan); } .c-queue { color: #ffd319; } .c-events { color: var(--pink); } .c-artisan { color: var(--green); } .c-orders { color: #ff8c42; }
     pre.terminal { min-height: 12rem; max-height: 32rem; white-space: pre-wrap; }
     pre.terminal .cmd { color: var(--pink); } pre.terminal .meta { color: var(--muted); }
+    .pill { font: 600 .7rem ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: #ffd319; border: 1px solid currentcolor; border-radius: 999px; padding: .1rem .6rem; margin-left: -.75rem; }
+    nav .sep { color: var(--line); margin-right: 1rem; }
     footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 2rem; }
   </style>
 </head>
 <body>
   <header>
     <a class="logo" href="/">\$ laravel-bash_</a>
+    <span class="pill">Alpha</span>
     <nav>
+      <a href="/examples">Examples</a>
+      <span class="sep">/</span>
       <a href="/posts">Posts</a>
       <a href="/dashboard">Dashboard</a>
       <a href="/orders">Orders</a>
@@ -65,7 +70,7 @@ cat <<HTML
   <main>
 ${slot}
   </main>
-  <footer>Laravel Bash on Bash ${BASH_VERSION%%(*} &middot; ${DB_CONNECTION} &middot; PID $$ &middot; Satire. Not affiliated with Laravel.</footer>
+  <footer>Laravel Bash Alpha on Bash ${BASH_VERSION%%(*} &middot; ${DB_CONNECTION} &middot; PID $$ &middot; Not affiliated with Laravel.</footer>
 </body>
 </html>
 HTML

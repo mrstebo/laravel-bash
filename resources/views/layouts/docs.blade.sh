@@ -163,13 +163,10 @@ cat <<HTML
   <header class="top">
     <div class="bar">
       <a class="logo" href="/">\$ laravel-bash_</a>
-      <span class="pill">Satire</span>
+      <span class="pill">Alpha</span>
       <nav>
         <a class="here" href="/docs">Docs</a>
-        <a href="/queues">Queues</a>
-        <a href="/artisan">Artisan</a>
-        <a href="/pulse">Pulse</a>
-        <a href="/posts">Demo app</a>
+        <a href="/examples">Examples</a>
         <a href="https://github.com/mrstebo/laravel-bash" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
@@ -181,8 +178,8 @@ cat <<HTML
         <a class="active" href="/docs" aria-current="true">Bash</a>
       </nav>
       <details class="version">
-        <summary>0.x</summary>
-        <div><a href="/docs/releases">0.x (beta)</a><span>1.x: when quoting is solved</span></div>
+        <summary>Alpha</summary>
+        <div><a href="/docs/releases">Alpha</a><span>Beta: when quoting is solved</span></div>
       </details>
     </div>
   </header>
@@ -223,7 +220,7 @@ cat <<'HTML'
     </aside>
   </div>
 
-  <footer>Laravel Bash is satire, and is not affiliated with or endorsed by Laravel. Every page here was rendered by awk, in a process socat started for this request.</footer>
+  <footer>Laravel Bash is not affiliated with or endorsed by Laravel. Every page here was rendered by awk, in a process socat started for this request.</footer>
 
   <script>
     // Press / to search, as on laravel.com.

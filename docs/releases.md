@@ -4,22 +4,22 @@
 
 Laravel Bash is the newest member of the Laravel family, after PHP, [Rust](https://laravel.com/blog/introducing-laravel-for-rust) and [Go](https://laravel.com/blog/introducing-laravel-for-go). It runs on the shell that is already installed on every server you have ever deployed to.
 
-> [!WARNING]
-> Laravel Bash is satire. It is not affiliated with or endorsed by Laravel. Everything in these docs really works, which is the worrying part.
+> [!NOTE]
+> Laravel Bash is not affiliated with or endorsed by Laravel.
 
 ## Versioning Scheme
 
-Laravel Bash follows [Semantic Versioning](https://semver.org). Major releases will ship once quoting has been solved, so the current release is `0.x` and is likely to remain so.
+Laravel Bash is in **Alpha**. Everything in these docs works, and anything in them may change. The beta will ship once quoting has been solved, so Alpha is likely to last a while. `./artisan --version` tells you which one you have.
 
 ## Support Policy
 
 | Version | Bash | Released | Bug Fixes Until |
 |---|---|---|---|
-| 0.x | 5.1 or later | 21 December 2026 | Whenever someone opens an issue |
+| Alpha | 5.1 or later | 21 December 2026 | Whenever someone opens an issue |
 
 Bash 5.1 is the minimum because Laravel Bash uses `wait -n -p`, which arrived in 5.1. macOS ships Bash 3.2 from 2007, so on a Mac you'll want [Sail](/docs/sail).
 
-## Laravel Bash 0.x
+## Laravel Bash Alpha
 
 ### Every request is a process
 
@@ -37,7 +37,7 @@ Read more in the [Eloquent documentation](/docs/eloquent).
 
 ### Queues, events and broadcasting
 
-Jobs are files that workers claim with `mv`. Events are `kill -USR1`. Broadcasting is `tail -F` streamed as Server-Sent Events. All of them can be watched live in the [playground](/queues).
+Jobs are files that workers claim with `mv`. Events are `kill -USR1`. Broadcasting is `tail -F` streamed as Server-Sent Events. All of them can be watched live in the [examples](/examples).
 
 ### ./artisan dev
 
