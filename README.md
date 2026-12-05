@@ -18,9 +18,22 @@ cp .env.example .env
 ./sail artisan migrate --seed
 ```
 
-Then open [localhost:8000](http://localhost:8000).
+Then open [localhost:8000](http://localhost:8000). The container runs `./artisan dev`, which starts the web server, four queue workers, the event listener, the scheduler and a `tail -F` of the log, all in one terminal.
 
-To see the rest of it, run these in other terminals:
+## Things to try
+
+| Page | What it shows |
+|---|---|
+| [/docs](http://localhost:8000/docs) | The documentation, styled like Laravel's, written in Markdown and rendered by `awk` |
+| [/queues](http://localhost:8000/queues) | Buttons that dispatch jobs, and four workers racing to `mv` them, live |
+| [/artisan](http://localhost:8000/artisan) | Buttons that run Artisan commands, with the output broadcast to every tab |
+| [/pulse](http://localhost:8000/pulse) | Every request, job, event and command, as it happens |
+| [/orders](http://localhost:8000/orders) | An event fired with `kill -USR1`, broadcast over Server-Sent Events |
+| [/dashboard](http://localhost:8000/dashboard) | Three one-second tasks in one second, with `Concurrency::run` |
+
+The live pages use Server-Sent Events, so open them in more than one tab.
+
+To run the pieces separately, in other terminals:
 
 ```bash
 ./sail artisan queue:work --workers=4   # queue workers
@@ -36,6 +49,7 @@ Every feature is one of the channels Unix gives every process, wearing a Laravel
 | Laravel | Laravel Bash | Built with |
 |---|---|---|
 | `php artisan serve` | One process per request | `socat TCP-LISTEN:8000,fork EXEC:bootstrap/handle` |
+| `composer run dev` | `./artisan dev` | `&`, process substitution, `wait -n` |
 | HTTP kernel | Request on stdin, response on stdout | `read -r`, `read -N`, file descriptors 3 and 4 |
 | Routing | `route GET /posts/{post} PostController::show` | `[[ =~ ]]` and `BASH_REMATCH` |
 | Exception handler | `trap ERR`, with a stack trace from `caller` | `set -Eeuo pipefail` |
@@ -48,10 +62,13 @@ Every feature is one of the channels Unix gives every process, wearing a Laravel
 | Queues | Job files moved between folders | atomic `mv`, `timeout` |
 | `queue:work --workers=4` | A supervised pool of workers | `&` and `wait -n -p` |
 | Horizon | Who's running, and how many jobs | `pgrep -af` |
+| Pulse | A live feed of everything | one log file, streamed unfiltered |
 | Events | `event OrderShipped order_id=1` | `pkill -USR1`, `trap`, a log file |
 | Broadcasting | Server-Sent Events | `tail -F`, `grep --line-buffered` |
 | Scheduler | `schedule inspire everyMinute` | cron, or `sleep` to the minute; `flock -n` |
 | Logging | `Log::info` | `printf '%(%F %T)T'` |
+| Pail | `./artisan dev`'s log pane | `tail -F` |
+| The docs | Markdown in `docs/`, at `/docs` | `awk`, and `grep --color` for search |
 | `dd()` | `ddd` (`dd` already exists) | `declare -p` |
 | Tinker | Bash with the framework loaded | `bash --rcfile` |
 | Larastan / Pest | `./sail test` | `shellcheck` and `bats` |
