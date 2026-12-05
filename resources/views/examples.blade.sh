@@ -83,6 +83,6 @@ example /docs/queues.md "View as Markdown" binaries \
 
 cat <<'HTML'
   </div>
-  <div class="note"><b>Six tabs at most</b>Each live page holds a connection open, and browsers allow six connections to one site over HTTP/1.1. With six live tabs open, the seventh tab's requests wait for a free connection, so its buttons seem to do nothing. Close a tab and they go through.</div>
+  <div class="note"><b>Six tabs at most, locally</b>Each live page holds a connection open, and browsers allow six connections to one site over HTTP/1.1, which is what socat speaks. With six live tabs open, the seventh tab's requests wait for a free connection, so its buttons seem to do nothing. Close a tab and they go through. Behind a proxy that speaks HTTP/2, like the public demo's, every tab shares one connection and the limit goes away.</div>
 </div>
 HTML
