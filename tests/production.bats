@@ -119,3 +119,18 @@ post() {
   run pgrep -f "tail .*$BROADCAST_LOG"
   [[ $status -eq 1 ]]
 }
+
+@test "a form with errors logs no exceptions" {
+  migrate_and_seed
+  run post /posts
+  [[ ${lines[0]} == $'HTTP/1.1 422 Unprocessable Content\r' ]]
+  run grep ERROR "$LOG_PATH"
+  [[ $status -ne 0 ]]
+}
+
+@test "a visitor who leaves before the response is sent isn't an exception" {
+  migrate_and_seed
+  run timeout 5 bash -c "trap '' PIPE; '$BASE_PATH/bootstrap/handle' < <(printf 'GET /posts HTTP/1.1\r\n\r\n') 2> /dev/null | head -c 1"
+  run grep ERROR "$LOG_PATH"
+  [[ $status -ne 0 ]]
+}
