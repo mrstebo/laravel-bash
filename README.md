@@ -6,6 +6,8 @@ Laravel already runs on [Rust](https://laravel.com/blog/introducing-laravel-for-
 
 > **This is satire.** Laravel Bash is not affiliated with or endorsed by Laravel. Everything in it really works, though. Read the announcement: [Introducing Laravel Bash](https://www.mrstebo.co.uk/introducing-laravel-bash/).
 
+**Try it:** [http--web--dxfbq7phqghm.code.run](https://http--web--dxfbq7phqghm.code.run). It runs on [Northflank](https://northflank.com), from `northflank.json`, and starts again with fresh data every hour. See [Deployment](docs/deployment.md).
+
 ## Getting started
 
 Laravel Bash is in **Alpha** (`./artisan --version`). It needs Bash 5. macOS ships Bash 3.2, so it runs in Docker with Sail:
