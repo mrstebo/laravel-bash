@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-selected() { [[ ${REQUEST[status]-} == "$1" ]] && printf ' selected'; }
+selected() { if [[ ${REQUEST[status]-} == "$1" ]]; then printf ' selected'; fi; }
 cat <<HTML
 <h1>New post</h1>
 <form method="post" action="/posts">
