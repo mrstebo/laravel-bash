@@ -42,7 +42,7 @@ cat <<HTML
     .live tr.fresh td { animation: fresh 1.2s ease-out; }
     @keyframes fresh { from { background: rgb(0 255 255 / .18); } to { background: transparent; } }
     .s-queued { color: var(--muted); } .s-running { color: #ffd319; } .s-done { color: var(--green); } .s-failed { color: var(--red); }
-    .chan { display: inline-block; min-width: 6.5em; }
+    td.chan { width: 7em; }
     .c-requests { color: var(--cyan); } .c-queue { color: #ffd319; } .c-events { color: var(--pink); } .c-artisan { color: var(--green); } .c-orders { color: #ff8c42; }
     pre.terminal { min-height: 12rem; max-height: 32rem; white-space: pre-wrap; }
     pre.terminal .cmd { color: var(--pink); } pre.terminal .meta { color: var(--muted); }
