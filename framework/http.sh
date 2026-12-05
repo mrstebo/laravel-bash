@@ -91,6 +91,8 @@ http::stream() {
 
 http::send() {
   local code=$?
+  # The request is over. If the visitor has gone, the writes below fail, and that's not an exception.
+  trap - ERR
   (( RESPONSE_STREAMED )) && { rm -f "$BODY_FILE"; return; }
   exec 1>&3   # stdout is the socket again
   local length name
