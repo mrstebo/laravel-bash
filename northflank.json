@@ -1,10 +1,10 @@
 {
+  "$schema": "https://api.northflank.com/v1/schemas/template",
   "apiVersion": "v1.2",
-  "name": "laravel-bash",
-  "description": "The Laravel Bash demo: one container, one volume, deployed on every push to main.",
   "options": {
     "autorun": true,
-    "concurrencyPolicy": "queue"
+    "concurrencyPolicy": "queue",
+    "runOnCreation": true
   },
   "spec": {
     "kind": "Workflow",
@@ -19,13 +19,16 @@
             "description": "The shell framework for web artisans",
             "color": "#FF00FF",
             "region": "europe-west"
-          }
+          },
+          "updateMode": "put"
         },
         {
           "kind": "Workflow",
           "spec": {
             "type": "sequential",
-            "context": { "projectId": "${refs.project.id}" },
+            "context": {
+              "projectId": "${refs.project.id}"
+            },
             "steps": [
               {
                 "kind": "CombinedService",
@@ -33,11 +36,17 @@
                 "spec": {
                   "name": "web",
                   "description": "./artisan dev: the server, queue workers, event listener and scheduler",
-                  "billing": { "deploymentPlan": "nf-compute-20" },
+                  "billing": {
+                    "deploymentPlan": "nf-compute-20"
+                  },
                   "deployment": {
                     "instances": 1,
-                    "strategy": { "type": "recreate" },
-                    "docker": { "configType": "default" }
+                    "strategy": {
+                      "type": "recreate"
+                    },
+                    "docker": {
+                      "configType": "default"
+                    }
                   },
                   "vcsData": {
                     "projectType": "github",
@@ -53,7 +62,17 @@
                     }
                   },
                   "ports": [
-                    { "name": "http", "internalPort": 8000, "public": true, "protocol": "HTTP" }
+                    {
+                      "name": "http",
+                      "internalPort": 8000,
+                      "public": true,
+                      "protocol": "HTTP",
+                      "security": {
+                        "credentials": [],
+                        "policies": [],
+                        "sso": {}
+                      }
+                    }
                   ],
                   "runtimeEnvironment": {
                     "APP_ENV": "production",
@@ -65,29 +84,69 @@
                   },
                   "healthChecks": [
                     {
-                      "protocol": "HTTP", "type": "readinessProbe", "path": "/up", "port": 8000,
-                      "initialDelaySeconds": 3, "periodSeconds": 10, "timeoutSeconds": 3, "failureThreshold": 3
+                      "protocol": "HTTP",
+                      "type": "readinessProbe",
+                      "path": "/up",
+                      "port": 8000,
+                      "initialDelaySeconds": 3,
+                      "periodSeconds": 10,
+                      "timeoutSeconds": 3,
+                      "failureThreshold": 3
                     },
                     {
-                      "protocol": "HTTP", "type": "livenessProbe", "path": "/up", "port": 8000,
-                      "initialDelaySeconds": 30, "periodSeconds": 30, "timeoutSeconds": 5, "failureThreshold": 3
+                      "protocol": "HTTP",
+                      "type": "livenessProbe",
+                      "path": "/up",
+                      "port": 8000,
+                      "initialDelaySeconds": 30,
+                      "periodSeconds": 30,
+                      "timeoutSeconds": 5,
+                      "failureThreshold": 3
                     }
-                  ]
-                }
+                  ],
+                  "disabledCI": false,
+                  "buildConfiguration": {
+                    "pathIgnoreRules": [],
+                    "isAllowList": false,
+                    "ciIgnoreFlagsEnabled": false
+                  },
+                  "buildArguments": {}
+                },
+                "updateMode": "put"
               },
               {
                 "kind": "Volume",
                 "spec": {
                   "name": "storage",
-                  "mounts": [{ "containerMountPath": "/var/www/html/storage" }],
-                  "spec": { "accessMode": "ReadWriteOnce", "storageSize": 1024 },
-                  "attachedObjects": [{ "id": "${refs.web.id}", "type": "service" }]
-                }
+                  "mounts": [
+                    {
+                      "containerMountPath": "/var/www/html/storage",
+                      "volumeMountPath": ""
+                    }
+                  ],
+                  "spec": {
+                    "accessMode": "ReadWriteOnce",
+                    "storageSize": 1024
+                  },
+                  "attachedObjects": [
+                    {
+                      "id": "${refs.web.id}",
+                      "type": "service"
+                    }
+                  ]
+                },
+                "updateMode": "put"
               }
             ]
           }
         }
       ]
     }
+  },
+  "gitops": {
+    "vcsService": "github",
+    "repoUrl": "https://github.com/mrstebo/laravel-bash",
+    "branch": "main",
+    "filePath": "/northflank.json"
   }
 }
