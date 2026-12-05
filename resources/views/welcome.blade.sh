@@ -14,7 +14,7 @@ cat <<'HTML'
   .hero .wrap { position: relative; z-index: 1; }
   .hero h1 { margin: 1.5rem auto 1.25rem; max-width: 14em; font-size: clamp(2.8rem, 7vw, 5.2rem); letter-spacing: -.035em; line-height: 1.02; }
   .hero h1 em { font-style: normal; color: var(--pink); text-shadow: 0 0 28px rgb(255 0 255 / .55); }
-  .hero .lede { margin: 0 auto; }
+  .hero .lede { margin: 0 auto; text-shadow: 0 1px 12px var(--bg), 0 0 4px var(--bg); }
   .announce { display: inline-flex; gap: .6rem; align-items: center; font-size: .85rem; color: var(--soft); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: .3rem .9rem .3rem .35rem; }
   .announce b { color: var(--bg); background: var(--yellow); border-radius: 999px; padding: .05rem .55rem; font: 700 .7rem var(--mono); letter-spacing: .06em; text-transform: uppercase; }
   .announce:hover { border-color: var(--yellow); }
@@ -26,7 +26,7 @@ cat <<'HTML'
   .install button:hover { color: var(--text); }
 
   /* The sun and the grid. */
-  .sun { position: absolute; left: 50%; bottom: 6rem; width: 34rem; height: 34rem; margin-left: -17rem; border-radius: 50%; opacity: .3;
+  .sun { position: absolute; left: 50%; bottom: 6rem; width: 34rem; height: 34rem; margin-left: -17rem; border-radius: 50%; opacity: .18;
          background: linear-gradient(var(--yellow), var(--pink) 70%);
          -webkit-mask: repeating-linear-gradient(#000 0 22px, transparent 22px 30px); mask: repeating-linear-gradient(#000 0 22px, transparent 22px 30px); }
   .floor { position: relative; height: 15rem; margin-top: 4rem; perspective: 18rem; overflow: hidden; }
