@@ -24,7 +24,8 @@ router::dispatch() {
   for i in "${!ROUTE_URIS[@]}"; do
     if [[ $REQUEST_PATH =~ ${ROUTE_REGEXES[i]} ]]; then
       path_matched=1
-      [[ ${ROUTE_METHODS[i]} == "$REQUEST_METHOD" ]] || continue
+      # HEAD is GET without the body, which http::send leaves out.
+      [[ ${ROUTE_METHODS[i]} == "$REQUEST_METHOD" || ($REQUEST_METHOD == HEAD && ${ROUTE_METHODS[i]} == GET) ]] || continue
       local -a params=("${BASH_REMATCH[@]:1}") middleware
       read -r -a middleware <<< "${ROUTE_MIDDLEWARE[i]}"
       middleware::run "${middleware[@]}"

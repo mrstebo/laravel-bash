@@ -102,7 +102,7 @@ http::send() {
     printf '%s: %s\r\n' "$name" "${RESPONSE_HEADERS[$name]}"
   done
   printf 'content-length: %s\r\nconnection: close\r\n\r\n' "$length"
-  cat "$BODY_FILE"
+  [[ $REQUEST_METHOD == HEAD ]] || cat "$BODY_FILE"
   rm -f "$BODY_FILE"
   http::access_log "$RESPONSE_STATUS"
   return "$code"

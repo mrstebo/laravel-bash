@@ -43,3 +43,11 @@ load test_helper
   [[ ${lines[0]} == $'HTTP/1.1 302 Found\r' ]]
   [[ $output == *$'location: /posts/9\r'* ]]
 }
+
+@test "HEAD answers like GET, without the body" {
+  migrate_and_seed
+  run http HEAD /up
+  [[ ${lines[0]} == $'HTTP/1.1 200 OK\r' ]]
+  [[ $output == *$'content-length: 15\r'* ]]
+  [[ $output != *"Application up"* ]]
+}
