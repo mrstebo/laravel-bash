@@ -5,6 +5,7 @@
 # The pulse channel is special: it streams every channel, for the Pulse page.
 
 BROADCAST_LOG=${BROADCAST_LOG:-storage/broadcasts/broadcasts.log}
+BROADCAST_HEARTBEAT=${BROADCAST_HEARTBEAT:-15}   # seconds of quiet before a stream sends a ping
 
 # broadcast orders OrderShipped '{"order_id":"1"}'
 # The data must be JSON on one line. Use json to build it.
@@ -38,11 +39,19 @@ broadcast::stream() {
   [[ $channel == pulse ]] && pattern='.'
   tail -n 0 -F "$BROADCAST_LOG" 2> /dev/null \
     | grep --line-buffered -- "$pattern" \
-    | while IFS=$'\t' read -r from event data; do
-        if [[ $channel == pulse ]]; then
-          printf 'event: pulse\ndata: {"channel":"%s","event":"%s","data":%s}\n\n' "$from" "$event" "$data"
+    | while :; do
+        if IFS=$'\t' read -r -t "$BROADCAST_HEARTBEAT" from event data; then
+          if [[ $channel == pulse ]]; then
+            printf 'event: pulse\ndata: {"channel":"%s","event":"%s","data":%s}\n\n' "$from" "$event" "$data"
+          else
+            printf 'event: %s\ndata: %s\n\n' "$event" "$data"
+          fi
+        elif (( $? > 128 )); then
+          # read -t timed out. A comment line keeps proxies from closing a quiet connection, and if
+          # the visitor has gone, writing to the closed socket ends this process now, not at the next event.
+          printf ': ping\n\n'
         else
-          printf 'event: %s\ndata: %s\n\n' "$event" "$data"
+          break   # tail stopped
         fi
       done >&3
 }
