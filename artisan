@@ -78,6 +78,7 @@ artisan::list() {
   about                Display basic information about your application
   inspire              Display an inspiring quote
   serve                Serve the application with socat
+  dev                  Run the server, queue, events, scheduler and log together
   tinker               Interact with your application
   test                 Run shellcheck and the bats test suite
   route:list           List all registered routes

@@ -10,4 +10,4 @@ ENV LANG=C.UTF-8
 WORKDIR /var/www/html
 EXPOSE 8000
 
-CMD ["./artisan", "serve"]
+CMD ["./artisan", "dev"]

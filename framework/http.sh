@@ -10,7 +10,7 @@ declare -g REQUEST_METHOD='' REQUEST_TARGET='' REQUEST_PATH='' REQUEST_QUERY='' 
 declare -g RESPONSE_STATUS=200 RESPONSE_STREAMED=0 BODY_FILE='' REQUEST_STARTED=''
 
 declare -gA HTTP_REASONS=(
-  [200]=OK [201]=Created [302]=Found [404]="Not Found" [405]="Method Not Allowed"
+  [200]=OK [201]=Created [204]="No Content" [302]=Found [404]="Not Found" [405]="Method Not Allowed"
   [422]="Unprocessable Content" [500]="Internal Server Error" [503]="Service Unavailable"
 )
 
