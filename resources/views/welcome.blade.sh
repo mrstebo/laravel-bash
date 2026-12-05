@@ -121,20 +121,23 @@ Post::all \
     </div>
 
     <div class="panel" role="tabpanel" id="validation" hidden>
-<pre><span class="k">PostController::store</span>() {
-  if ! validate title  <span class="s">"required|min:3|max:80"</span> \
-                body   <span class="s">"required|min:20"</span> \
-                status <span class="s">"required|in:published,draft"</span>; then
-    status 422
-    view posts.create
-    return
-  fi
+<pre><span class="c"># app/Http/Requests/StorePostRequest.sh</span>
+<span class="k">StorePostRequest::rules</span>() {
+  cat &lt;&lt;'RULES'
+<span class="s">title   required|min:3|max:80
+body    required|min:20
+status  required|in:published,draft</span>
+RULES
+}
 
-  local id
-  id=$(Post::create title=<span class="s">"$(request title)"</span> …)
+<span class="c"># app/Http/Controllers/PostController.sh</span>
+<span class="k">PostController::store</span>() {
+  form_request StorePostRequest || { status 422; view posts.create; return; }
+  validated data
+  id=$(Post::create <span class="s">"${data[@]}"</span>)
   redirect <span class="s">"/posts/$id"</span>
 }</pre>
-      <aside><h3>Validation without forking</h3>Every rule is a Bash builtin: <code>${#value}</code> for lengths and <code>[[ =~ ]]</code> for patterns. Validation fails with exit code 1, so <code>if !</code> is your try/catch.<br><a href="/docs/validation">Validation docs &rarr;</a></aside>
+      <aside><h3>Validation without forking</h3>Rules live in a form request, one field per line. Every rule is checked with a Bash builtin: <code>${#value}</code> for lengths and <code>[[ =~ ]]</code> for patterns. <code>validated</code> passes on only the fields that were checked, and the model's <code>fillable</code> list refuses anything else.<br><a href="/docs/validation">Validation docs &rarr;</a></aside>
     </div>
 
     <div class="panel" role="tabpanel" id="concurrency" hidden>

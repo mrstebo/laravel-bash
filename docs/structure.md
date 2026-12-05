@@ -8,7 +8,7 @@ The default Laravel Bash application structure will look very familiar, because 
 
 | Directory | What's in it |
 |---|---|
-| `app/` | Your controllers, models, jobs, events and listeners. Every `.sh` file in here is sourced when the framework boots. |
+| `app/` | Your controllers, form requests, models, jobs, events and listeners. Every `.sh` file in here is sourced when the framework boots. |
 | `bootstrap/` | `app.sh` boots the framework. `handle` is the program socat runs for each request. |
 | `database/` | Migrations (plain `.sql` files), seeders and the SQLite database file. |
 | `docs/` | These pages, as Markdown. |

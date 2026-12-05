@@ -13,9 +13,42 @@ Post::all | where status = published | orderBy votes desc | take 3
 ```bash
 # app/Models/Post.sh
 model Post posts
+fillable title body status votes
+attributes status=draft votes=0
+casts votes=integer
+hasMany comments Comment post_id
 ```
 
 `model` defines `Post::all`, `Post::find`, `Post::count`, `Post::create` and `Post::table` with `eval`. Generate one with `./sail artisan make:model Post`.
+
+A model file reads like a class body: `model` names the model, and the lines after it describe it, until the next `model`.
+
+### Mass assignment
+
+`fillable` lists the columns that `create` may set, like `$fillable`. Anything else is an error, not silently ignored:
+
+```text
+$ ./sail artisan tinker --execute='Post::create title=Hi body=… id=1'
+Add [id] to the fillable property to allow mass assignment on [Post].
+```
+
+> [!WARNING]
+> This matters more here than in Laravel. The keys you pass to `create` become column names in the `INSERT`, and only the values are quoted. `fillable` is what keeps a posted field name out of your SQL. Use it with [form requests](/docs/validation#form-requests), which only pass on the fields they validated.
+
+### Default attribute values
+
+`attributes` sets values for columns that `create` isn't given, like `$attributes`.
+
+### Attribute casting
+
+`casts` checks and converts values on the way into the database, like `$casts`:
+
+| Cast | Accepts | Stores |
+|---|---|---|
+| `integer` | `-?[0-9]+` | the number |
+| `boolean` | `1`, `true`, `on`, `yes`, `0`, `false`, `off`, `no` and empty | `1` or `0` |
+
+Anything else is an error. On the way out, everything is text again, because text is what flows through the pipes.
 
 ## Retrieving Models
 
@@ -85,3 +118,5 @@ Post::all | where status = published | take 3
 ```bash
 id=$(Post::create title="Hello" body="World" status=draft)
 ```
+
+`create` fills in the default `attributes`, checks every key against `fillable`, applies the `casts`, then runs one `INSERT … RETURNING id` and prints the id.

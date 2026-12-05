@@ -35,6 +35,41 @@ $(error title)
 HTML
 ```
 
+## Form Requests
+
+For anything bigger than a field or two, move the rules into a form request in `app/Http/Requests`:
+
+```bash
+# app/Http/Requests/StorePostRequest.sh
+StorePostRequest::rules() {
+  cat <<'RULES'
+title   required|min:3|max:80
+body    required|min:20
+status  required|in:published,draft
+RULES
+}
+```
+
+One field per line, then its rules. Generate one with `./sail artisan make:request StorePostRequest`. Then in the controller:
+
+```bash
+PostController::store() {
+  if ! form_request StorePostRequest; then
+    status 422
+    view posts.create title="New post"
+    return
+  fi
+
+  local id
+  local -a data
+  validated data
+  id=$(Post::create "${data[@]}")
+  redirect "/posts/$id"
+}
+```
+
+`validated data` fills the array `data` with `field=value` for every field that was validated, like `$request->validated()`. Anything else in the request is left out, so a form that also posts `votes=1000000` doesn't get to set the votes. The model's [`fillable`](/docs/eloquent#mass-assignment) list is the second line of defence.
+
 ## Available Validation Rules
 
 | Rule | Passes when | Built with |
