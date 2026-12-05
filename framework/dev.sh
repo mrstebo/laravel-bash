@@ -30,16 +30,20 @@ dev::stop() {
   wait
 }
 
-# In production, a volume mounted over storage/ starts empty and hides the folders the image came
-# with. Make them again, and migrate and seed a database that isn't there yet.
+# In production, storage/ may be a new, empty volume that hides the folders the image came with.
+# Make them again. Then wait for the database, which may still be starting, and migrate and seed it
+# if it has never been migrated.
 dev::prepare() {
-  local database
+  local tries=0
   mkdir -p storage/{logs,events,broadcasts,framework/throttle} "$QUEUE_PATH"/{pending,processing,failed}
-  [[ $DB_CONNECTION == sqlite ]] || return 0
-  database=$(DB::sqlite_path)
-  [[ -s $database ]] && return 0
-  mkdir -p "$(dirname "$database")"
-  artisan::info "There's no database at [$database] yet. Migrating and seeding it."
+  [[ $DB_CONNECTION != sqlite ]] || mkdir -p "$(dirname "$(DB::sqlite_path)")"
+  until DB::statement 'SELECT 1' > /dev/null 2>&1; do
+    (( ++tries < 30 )) || { artisan::error "The $DB_CONNECTION database isn't answering."; return 1; }
+    (( tries > 1 )) || artisan::info "Waiting for the $DB_CONNECTION database."
+    sleep 2
+  done
+  DB::statement 'SELECT 1 FROM migrations LIMIT 1' > /dev/null 2>&1 && return 0
+  artisan::info "The $DB_CONNECTION database has never been migrated. Migrating and seeding it."
   ./artisan migrate --seed
 }
 
