@@ -72,7 +72,7 @@ cat <<'HTML'
 HTML
 
 example /docs/queues "Docs" binaries \
-  "Twenty-five pages of Markdown, rendered on every request by an awk script." \
+  "Twenty-six pages of Markdown, rendered on every request by an awk script." \
   awk
 example "/docs/search?q=signal" "Search" binaries \
   "Full-text search over the docs, with matches highlighted." \

@@ -3,6 +3,7 @@
 - ## Getting Started
     - [Installation](/docs/installation)
     - [Directory Structure](/docs/structure)
+    - [Deployment](/docs/deployment)
 - ## Architecture Concepts
     - [Request Lifecycle](/docs/lifecycle)
     - [The Binaries](/docs/binaries)

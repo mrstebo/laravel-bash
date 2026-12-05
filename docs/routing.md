@@ -77,10 +77,37 @@ See [Controllers](/docs/controllers).
   GET    /dashboard .................................. DashboardController::index
   GET    /posts ...................................... PostController::index
   GET    /posts/create ............................... PostController::create
-  POST   /posts ...................................... PostController::store
+  POST   /posts ...................................... PostController::store throttle:10,1
   GET    /posts/{post} ............................... PostController::show
+```
+
+## Middleware
+
+Middleware goes after the action, as `name:arguments`. It runs before the action, and stops the request by calling `abort`:
+
+```bash
+route POST /posts PostController::store throttle:10,1
+```
+
+Each middleware is a function called `middleware::<name>`, in `framework/middleware.sh` or anywhere else that gets sourced. Its arguments arrive as one string, `10,1`, the way Laravel passes them.
+
+### Rate Limiting
+
+`throttle:<max>,<minutes>` allows each client `<max>` requests every `<minutes>` minutes, then answers `429 Too Many Requests` with a `Retry-After` header. Each request appends one byte to a file under `storage/framework/throttle`, and the size of the file is the count:
+
+```bash
+printf . >> "$prefix-$window"
+count=$(stat -c %s "$prefix-$window")
+```
+
+A one-byte write with `O_APPEND`, which is what `>>` asks for, is atomic, so two requests at the same moment can't both read 9 and both write 10. There's nothing to lock.
+
+Behind a proxy, every request seems to come from the proxy. Set `TRUSTED_PROXY_HEADER` to the header your proxy fills in with the real address, and only if the proxy replaces that header rather than passing on whatever the visitor sent:
+
+```bash
+TRUSTED_PROXY_HEADER=X-Envoy-External-Address
 ```
 
 ## Not available
 
-Named routes, middleware, route groups, model binding and signed URLs. Pull requests are welcome, but they will need to be written in Bash.
+Named routes, route groups, model binding and signed URLs. Pull requests are welcome, but they will need to be written in Bash.
