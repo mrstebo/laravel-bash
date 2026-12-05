@@ -87,6 +87,7 @@ artisan::list() {
   make:model           Create a new model
   make:job             Create a new job
   make:seeder          Create a new seeder
+  make:request         Create a new form request
 
 TXT
 }

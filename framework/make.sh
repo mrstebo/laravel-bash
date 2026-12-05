@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# make:controller, make:model, make:job and make:seeder. The stubs are heredocs.
+# make:controller, make:model, make:job, make:seeder and make:request. The stubs are heredocs.
 
 make::write() {
   local path=$1
@@ -30,6 +30,7 @@ artisan::make_model() {
   make::write "app/Models/$name.sh" <<STUB
 # shellcheck shell=bash
 model $name $table
+fillable    # the columns create may set
 STUB
 }
 
@@ -53,6 +54,20 @@ artisan::make_seeder() {
 
 $name::run() {
   :
+}
+STUB
+}
+
+artisan::make_request() {
+  local name=${1:?Usage: ./artisan make:request StoreUserRequest}
+  make::write "app/Http/Requests/$name.sh" <<STUB
+# shellcheck shell=bash
+# Use it in a controller with: form_request $name || ...
+
+$name::rules() {
+  cat <<'RULES'
+name   required|max:255
+RULES
 }
 STUB
 }
