@@ -4,11 +4,6 @@
   "arguments": {
     "POSTHOG_KEY": ""
   },
-  "options": {
-    "autorun": true,
-    "concurrencyPolicy": "queue",
-    "runOnCreation": true
-  },
   "spec": {
     "kind": "Workflow",
     "spec": {
@@ -49,7 +44,8 @@
                   },
                   "tlsEnabled": true,
                   "externalAccessEnabled": false
-                }
+                },
+                "updateMode": "put"
               },
               {
                 "kind": "SecretGroup",
@@ -94,8 +90,15 @@
                         }
                       ]
                     }
-                  ]
-                }
+                  ],
+                  "restrictions": {
+                    "restricted": false,
+                    "nfObjects": [],
+                    "tags": [],
+                    "stageIds": []
+                  }
+                },
+                "updateMode": "put"
               },
               {
                 "kind": "CombinedService",
@@ -199,9 +202,14 @@
       ]
     }
   },
+  "options": {
+    "autorun": true,
+    "concurrencyPolicy": "queue"
+  },
   "gitops": {
-    "vcsService": "github",
     "repoUrl": "https://github.com/mrstebo/laravel-bash",
+    "vcsService": "github",
+    "accountLogin": "mrstebo",
     "branch": "main",
     "filePath": "/northflank.json"
   }
