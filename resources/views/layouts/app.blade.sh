@@ -7,6 +7,7 @@ cat <<HTML
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>$(e "${title:-$APP_NAME}")</title>
 $(seo::head)
+$(analytics::head)
   <style>
     :root { color-scheme: dark; --bg:#0a0a0f; --panel:#15101f; --line:#2a2140; --text:#ece8f5; --muted:#9a90b5; --pink:#ff00ff; --cyan:#00ffff; --red:#ff2a6d; --green:#39ff88; }
     * { box-sizing: border-box; }

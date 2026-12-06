@@ -51,6 +51,7 @@ cat <<HTML
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>$(e "$seo_title")</title>
 $(seo::head)
+$(analytics::head)
 $(if [[ -n ${page-} ]]; then printf '  <link rel="alternate" type="text/markdown" href="/docs/%s.md">\n' "$page"; fi)
   <style>
     :root {

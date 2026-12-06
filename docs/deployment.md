@@ -40,6 +40,7 @@ PGSSLMODE=require                              # psql reads this itself
 TRUSTED_PROXY_HEADER=X-Envoy-External-Address  # see Rate Limiting in the routing docs
 MAX_CHILDREN=32                                # requests at once; the rest wait to be accepted
 APP_DEMO=true                                  # run demo:reset every hour
+POSTHOG_KEY=phc_...                            # optional: PostHog analytics (POSTHOG_HOST defaults to EU cloud)
 ```
 
 `MAX_CHILDREN` goes to `socat` as `max-children`. Each open Server-Sent Events stream holds one until its tab closes, so leave room for them.

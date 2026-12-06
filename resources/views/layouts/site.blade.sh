@@ -10,6 +10,7 @@ cat <<HTML
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>$(e "${title:-Laravel Bash}")</title>
 $(seo::head)
+$(analytics::head)
   <style>
     :root {
       color-scheme: dark;

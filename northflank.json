@@ -1,6 +1,9 @@
 {
   "$schema": "https://api.northflank.com/v1/schemas/template",
   "apiVersion": "v1.2",
+  "arguments": {
+    "POSTHOG_KEY": ""
+  },
   "options": {
     "autorun": true,
     "concurrencyPolicy": "queue",
@@ -146,7 +149,8 @@
                     "DB_CONNECTION": "pgsql",
                     "PGSSLMODE": "require",
                     "TRUSTED_PROXY_HEADER": "X-Envoy-External-Address",
-                    "MAX_CHILDREN": "32"
+                    "MAX_CHILDREN": "32",
+                    "POSTHOG_KEY": "${args.POSTHOG_KEY}"
                   },
                   "healthChecks": [
                     {
